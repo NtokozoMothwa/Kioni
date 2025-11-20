@@ -1,8 +1,8 @@
 export default function Home() {
   return (
-    <div className="container">
-      <h1>Welcome to Kioni</h1>
-      <p>Your Next.js application is running!</p>
+    <div style={{ padding: 20 }}>
+      <h1>Kioni V2</h1>
+      <p>Your AI-powered SME Cybersecurity Autopilot.</p>
     </div>
-  )
+  );
 }
