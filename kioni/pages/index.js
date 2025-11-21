@@ -4,6 +4,7 @@ import RemediationCard from "../components/RemediationCard";
 import TrustBadge from "../components/TrustBadge";
 import SecurityStatus from "../components/SecurityStatus";
 import VerificationIndicator from "../components/VerificationIndicator";
+import ActivityLog from "../components/ActivityLog";
 import { motion } from "framer-motion";
 
 export default function Home() {
@@ -92,7 +93,7 @@ export default function Home() {
         </motion.div>
       </motion.div>
 
-      {/* Charts Section */}
+      {/* Charts & Activity Section */}
       <motion.div
         variants={containerVariants}
         initial="hidden"
@@ -102,13 +103,16 @@ export default function Home() {
         <motion.h2 variants={itemVariants} className="text-3xl font-bold mb-6 text-transparent bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text">
           Security Intelligence
         </motion.h2>
-        <motion.div variants={itemVariants} className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <motion.div variants={itemVariants} className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
           <div className="bg-slate-800 bg-opacity-50 backdrop-blur-md p-6 rounded-xl border border-blue-500 border-opacity-20">
             <ScanChart scanName="Website Risk Score" />
           </div>
           <div className="bg-slate-800 bg-opacity-50 backdrop-blur-md p-6 rounded-xl border border-blue-500 border-opacity-20">
             <ScanChart scanName="Server Risk Score" />
           </div>
+        </motion.div>
+        <motion.div variants={itemVariants}>
+          <ActivityLog />
         </motion.div>
       </motion.div>
 
