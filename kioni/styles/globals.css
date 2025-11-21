@@ -2,22 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
-* {
-  box-sizing: border-box;
+/* Custom animations */
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 0px rgba(59, 130, 246, 0.4); }
+  50% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.8); }
+  100% { box-shadow: 0 0 0px rgba(59, 130, 246, 0.4); }
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  @apply bg-slate-50;
-}
-
-h1 {
-  @apply text-4xl font-bold text-blue-600 mb-4;
-}
-
-p {
-  @apply text-lg text-gray-700;
+.pulse-glow {
+  animation: pulseGlow 2s infinite;
 }
