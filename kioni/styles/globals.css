@@ -44,35 +44,73 @@
   animation: gradientShift 15s ease infinite;
 }
 
-/* Modern button styles */
+/* Typography improvements */
+h1 { font-weight: bold; color: white; }
+h2 { font-weight: bold; color: white; }
+h3 { font-weight: 600; color: #f1f5f9; }
+
+/* Button base styles */
 .btn-modern {
-  @apply px-4 py-2 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 active:scale-95;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  transition-property: all;
+  transition-duration: 300ms;
+  transform: scale(1);
+}
+
+.btn-modern:hover {
+  transform: scale(1.05);
+}
+
+.btn-modern:active {
+  transform: scale(0.95);
 }
 
 .btn-primary {
-  @apply btn-modern bg-gradient-to-r from-blue-600 to-cyan-600 text-white hover:shadow-lg hover:shadow-blue-500/50;
+  background: linear-gradient(to right, #2563eb, #06b6d4);
+  color: white;
+  box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.5);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 20px 25px -5px rgba(37, 99, 235, 0.5);
 }
 
 .btn-secondary {
-  @apply btn-modern bg-gradient-to-r from-slate-700 to-slate-800 text-white border border-slate-600 hover:border-slate-500;
+  background: linear-gradient(to right, #475569, #1e293b);
+  color: white;
+  border: 1px solid #475569;
 }
 
-/* Modern input styles */
+.btn-secondary:hover {
+  border-color: #64748b;
+}
+
+/* Input styles */
 .input-modern {
-  @apply px-4 py-2.5 rounded-lg bg-slate-800 bg-opacity-50 border border-slate-600 text-white placeholder-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30 transition-all duration-300 backdrop-blur-md;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+  border-radius: 0.5rem;
+  background-color: rgba(30, 41, 59, 0.5);
+  border: 1px solid #475569;
+  color: white;
+  transition-property: all;
+  transition-duration: 300ms;
+  backdrop-filter: blur(12px);
 }
 
-/* Card glow effect */
-.card-glow {
-  @apply relative;
+.input-modern:focus {
+  border-color: #3b82f6;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
 }
 
-.card-glow::before {
-  content: '';
-  @apply absolute -inset-0.5 bg-gradient-to-r from-blue-600 via-cyan-600 to-blue-600 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10 blur;
+.input-modern::placeholder {
+  color: #94a3b8;
 }
-
-/* Typography improvements */
-h1 { @apply text-white font-bold; }
-h2 { @apply text-white font-bold; }
-h3 { @apply text-slate-100 font-semibold; }
