@@ -2,31 +2,63 @@ import DashboardLayout from "../components/DashboardLayout";
 import { motion } from "framer-motion";
 
 const dummyReports = [
-  { name: "Website Scan - 21 Nov 2025", riskScore: 12 },
-  { name: "Server Scan - 20 Nov 2025", riskScore: 45 },
+  { name: "Website Scan - 21 Nov 2025", riskScore: 12, type: "security" },
+  { name: "Server Scan - 20 Nov 2025", riskScore: 45, type: "infrastructure" },
 ];
 
 export default function Reports() {
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.1, delayChildren: 0.2 },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+  };
+
   return (
     <DashboardLayout>
       <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1 }}
-        className="max-w-lg mx-auto"
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        className="max-w-2xl mx-auto"
       >
-        <h2 className="text-2xl font-bold mb-4">Reports</h2>
+        <motion.div variants={itemVariants} className="mb-8">
+          <h2 className="text-4xl font-bold text-transparent bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text mb-2">
+            Security Reports
+          </h2>
+          <p className="text-slate-400">Download and review your security scan reports</p>
+        </motion.div>
+
         <div className="space-y-4">
           {dummyReports.map((report, idx) => (
             <motion.div
               key={idx}
-              whileHover={{ scale: 1.02 }}
-              className="bg-indigo-800 p-4 rounded-lg flex justify-between items-center pulse-glow"
+              variants={itemVariants}
+              whileHover={{ scale: 1.02, y: -3 }}
+              className="group bg-gradient-to-br from-slate-800 via-slate-900 to-slate-900 p-6 rounded-2xl border border-slate-700 hover:border-blue-500/50 transition-all duration-300 backdrop-blur-xl hover:shadow-2xl hover:shadow-blue-500/20 flex justify-between items-center"
             >
-              <span>{report.name}</span>
-              <button className="bg-blue-500 hover:bg-blue-600 p-2 rounded-md font-bold text-white">
+              <div className="flex items-center gap-4">
+                <div className="p-3 bg-blue-500/20 rounded-xl">
+                  <span className="text-xl">📊</span>
+                </div>
+                <div>
+                  <h3 className="font-bold text-white">{report.name}</h3>
+                  <p className="text-sm text-slate-400 capitalize">{report.type} scan</p>
+                </div>
+              </div>
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="btn-primary text-sm"
+              >
                 Download
-              </button>
+              </motion.button>
             </motion.div>
           ))}
         </div>
