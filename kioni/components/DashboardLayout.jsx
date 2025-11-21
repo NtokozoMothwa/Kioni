@@ -1,5 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
+import Navbar from "./Navbar";
 
 export default function DashboardLayout({ children }) {
   return (
@@ -22,6 +23,7 @@ export default function DashboardLayout({ children }) {
           Your AI-powered SME Cybersecurity Autopilot
         </motion.p>
       </header>
+      <Navbar />
       <main>{children}</main>
     </div>
   );
