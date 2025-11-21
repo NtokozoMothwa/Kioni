@@ -14,7 +14,7 @@ logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler('scanner_service/scan_audit.log'),
+        logging.FileHandler('scan_audit.log'),
         logging.StreamHandler()
     ]
 )

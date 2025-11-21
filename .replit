@@ -29,6 +29,10 @@ author = "agent"
 task = "workflow.run"
 args = "Run Application"
 
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Scanner Service"
+
 [[workflows.workflow]]
 name = "Run Application"
 author = "agent"
@@ -41,6 +45,21 @@ task = "shell.exec"
 args = "npm run dev --prefix kioni"
 waitForPort = 5000
 
+[[workflows.workflow]]
+name = "Scanner Service"
+author = "agent"
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python scanner_service/scanner.py"
+
 [[ports]]
 localPort = 5000
 externalPort = 80
+
+[[ports]]
+localPort = 41479
+externalPort = 3000
