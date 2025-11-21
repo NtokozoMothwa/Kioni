@@ -59,7 +59,3 @@ args = "python scanner_service/scanner.py"
 [[ports]]
 localPort = 5000
 externalPort = 80
-
-[[ports]]
-localPort = 42517
-externalPort = 3000
