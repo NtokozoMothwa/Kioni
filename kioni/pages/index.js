@@ -25,11 +25,20 @@ export default function Home() {
     }
   }, []);
 
-  const aiIssues = [
-    { issue: "Open Ports Detected", suggestion: "Close unused ports and enable firewall", severity: "High" },
-    { issue: "Outdated SSL", suggestion: "Renew SSL certificate", severity: "Medium" },
-    { issue: "Weak Password Policy", suggestion: "Enforce strong password rules", severity: "Low" },
-  ];
+  // Generate dynamic AI suggestions based on scan risk scores
+  const aiIssues = latestScans.length > 0 
+    ? latestScans.map((scan) => ({
+        issue: `${scan.title} - Security Assessment`,
+        suggestion: scan.riskScore > 50 
+          ? `⚠️ High Risk: Close unused ports (${scan.openPorts} detected), enable firewall, review access policies` 
+          : `✅ System Safe: Current risk level manageable. Continue monitoring (${scan.openPorts} ports open)`,
+        severity: scan.riskScore > 70 ? "High" : scan.riskScore > 40 ? "Medium" : "Low"
+      }))
+    : [
+        { issue: "Open Ports Detected", suggestion: "Close unused ports and enable firewall", severity: "High" },
+        { issue: "Outdated SSL", suggestion: "Renew SSL certificate", severity: "Medium" },
+        { issue: "Weak Password Policy", suggestion: "Enforce strong password rules", severity: "Low" },
+      ];
 
   const containerVariants = {
     hidden: { opacity: 0 },
