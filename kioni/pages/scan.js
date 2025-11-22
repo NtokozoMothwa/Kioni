@@ -18,7 +18,6 @@ export default function ScanPage() {
     setError("");
 
     try {
-      // Call Next.js API route which bridges to Flask backend
       const response = await fetch("/api/scan", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -31,7 +30,6 @@ export default function ScanPage() {
         throw new Error(data.error || "Scan failed");
       }
 
-      // Add scan result to list
       setScans([
         {
           title: target,
@@ -58,74 +56,154 @@ export default function ScanPage() {
     }
   };
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.1, delayChildren: 0.2 },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+  };
+
   return (
     <DashboardLayout>
       <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1 }}
-        className="max-w-md mx-auto mb-6"
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        className="max-w-3xl mx-auto"
       >
-        <h2 className="text-2xl font-bold mb-4">Network Security Scan</h2>
-        
-        <input
-          type="text"
-          placeholder="Enter website or server IP"
-          value={target}
-          onChange={(e) => setTarget(e.target.value)}
-          onKeyPress={handleKeyPress}
-          disabled={loading}
-          className="w-full p-3 rounded-md text-black disabled:opacity-50"
-        />
+        {/* Header */}
+        <motion.div variants={itemVariants} className="mb-8">
+          <h2 className="text-4xl font-bold text-transparent bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text mb-2">
+            Network Security Scan
+          </h2>
+          <p className="text-slate-400">Perform real-time security analysis on any IP address or domain</p>
+        </motion.div>
 
-        {error && (
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mt-3 p-3 bg-red-500 text-white rounded-md text-sm"
+        {/* Input Section */}
+        <motion.div
+          variants={itemVariants}
+          className="mb-8 bg-gradient-to-br from-slate-800 via-slate-900 to-slate-900 p-6 rounded-2xl border border-slate-700 backdrop-blur-xl"
+        >
+          <div className="mb-4">
+            <label className="block text-sm font-semibold text-slate-300 mb-2">
+              Target IP or Domain
+            </label>
+            <input
+              type="text"
+              placeholder="e.g., example.com or 192.168.1.1"
+              value={target}
+              onChange={(e) => setTarget(e.target.value)}
+              onKeyPress={handleKeyPress}
+              disabled={loading}
+              className="w-full px-4 py-3 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300"
+            />
+          </div>
+
+          {error && (
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="mb-4 p-4 bg-red-500/20 border border-red-500/50 rounded-lg text-red-300 text-sm flex items-center gap-2"
+            >
+              <span className="text-xl">⚠️</span>
+              {error}
+            </motion.div>
+          )}
+
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={handleScan}
+            disabled={loading}
+            className="w-full px-6 py-3 bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-semibold rounded-lg hover:shadow-lg hover:shadow-blue-500/50 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300"
           >
-            {error}
+            {loading ? (
+              <span className="flex items-center justify-center gap-2">
+                <span className="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                Scanning...
+              </span>
+            ) : (
+              "Start Scan"
+            )}
+          </motion.button>
+        </motion.div>
+
+        {/* Results Section */}
+        {scans.length > 0 && (
+          <motion.div variants={itemVariants}>
+            <h3 className="text-2xl font-bold text-white mb-4">Scan Results</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {scans.map((scan, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.1 }}
+                  whileHover={{ scale: 1.02, y: -5 }}
+                  className="group bg-gradient-to-br from-slate-800 via-slate-900 to-slate-900 p-6 rounded-2xl border border-slate-700 hover:border-blue-500/50 backdrop-blur-xl hover:shadow-2xl hover:shadow-blue-500/20 transition-all duration-300"
+                >
+                  <div className="flex justify-between items-start mb-4">
+                    <h4 className="text-lg font-bold text-white break-all">{scan.title}</h4>
+                    <span className="px-3 py-1 bg-green-500/20 text-green-300 rounded-full text-xs font-semibold whitespace-nowrap ml-2">
+                      ✓ Complete
+                    </span>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div>
+                      <div className="flex justify-between mb-2">
+                        <span className="text-slate-400 text-sm">Open Ports</span>
+                        <span className="font-bold text-cyan-300 text-lg">{scan.openPorts}</span>
+                      </div>
+                    </div>
+
+                    <div>
+                      <div className="flex justify-between mb-2">
+                        <span className="text-slate-400 text-sm">Risk Score</span>
+                        <span className="font-bold text-transparent bg-gradient-to-r from-orange-400 to-red-400 bg-clip-text text-lg">
+                          {scan.riskScore}%
+                        </span>
+                      </div>
+                      <div className="w-full bg-slate-700 rounded-full h-2 overflow-hidden">
+                        <motion.div
+                          initial={{ width: 0 }}
+                          animate={{ width: `${scan.riskScore}%` }}
+                          transition={{ duration: 1, ease: "easeOut" }}
+                          className="h-full bg-gradient-to-r from-orange-400 to-red-500"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="text-xs text-slate-400 pt-2 border-t border-slate-700">
+                      {new Date(scan.timestamp).toLocaleString()}
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
           </motion.div>
         )}
 
-        <button
-          onClick={handleScan}
-          disabled={loading}
-          className="mt-3 w-full bg-blue-500 hover:bg-blue-600 disabled:bg-gray-500 p-3 rounded-md font-bold text-white transition-all"
-        >
-          {loading ? "Scanning..." : "Start Scan"}
-        </button>
-      </motion.div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {scans.map((scan, index) => (
+        {/* Empty State */}
+        {scans.length === 0 && !loading && (
           <motion.div
-            key={index}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: index * 0.2 }}
-            className="bg-gradient-to-br from-indigo-800 to-indigo-900 p-5 rounded-xl pulse-glow border border-indigo-600"
+            variants={itemVariants}
+            className="text-center py-16"
           >
-            <div className="flex justify-between items-start mb-3">
-              <h2 className="text-xl font-semibold text-blue-300">{scan.title}</h2>
-              <span className="text-xs bg-green-600 px-2 py-1 rounded">✓ {scan.status}</span>
+            <div className="inline-block p-4 bg-blue-500/20 rounded-full mb-4">
+              <span className="text-5xl">🔍</span>
             </div>
-            <p className="mb-2">Open Ports: <span className="font-bold text-cyan-300">{scan.openPorts}</span></p>
-            <p className="mb-3">Risk Score: <span className="font-bold text-orange-300">{scan.riskScore}</span>/100</p>
-            <p className="text-xs text-gray-400">{new Date(scan.timestamp).toLocaleString()}</p>
+            <h3 className="text-xl font-bold text-white mb-2">No Scans Yet</h3>
+            <p className="text-slate-400">Enter a target IP or domain above to perform your first security scan</p>
           </motion.div>
-        ))}
-      </div>
-
-      {scans.length === 0 && !loading && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="text-center py-12 text-gray-400"
-        >
-          <p>No scans performed yet. Enter a target above to begin.</p>
-        </motion.div>
-      )}
+        )}
+      </motion.div>
     </DashboardLayout>
   );
 }
