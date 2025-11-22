@@ -5,6 +5,7 @@ import TrustBadge from "../components/TrustBadge";
 import SecurityStatus from "../components/SecurityStatus";
 import VerificationIndicator from "../components/VerificationIndicator";
 import ActivityLog from "../components/ActivityLog";
+import SEOHead from "../components/SEOHead";
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import { useToast } from "../context/ToastContext";
@@ -62,8 +63,29 @@ export default function Home() {
     },
   };
 
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Kioni V2",
+    "description": "AI-powered cybersecurity platform for SMEs with real-time vulnerability scanning and security intelligence",
+    "url": "https://kioni-security.com",
+    "applicationCategory": "SecurityApplication",
+    "offers": {
+      "@type": "Offer",
+      "priceCurrency": "USD",
+      "price": "0"
+    }
+  };
+
   return (
-    <DashboardLayout>
+    <>
+      <SEOHead
+        title="Dashboard - Kioni V2"
+        description="Monitor your security posture with real-time risk assessment, compliance status, and AI-powered security recommendations."
+        structuredData={structuredData}
+        url="https://kioni-security.com"
+      />
+      <DashboardLayout>
       {/* Trust Section */}
       <motion.div
         variants={containerVariants}
@@ -183,5 +205,6 @@ export default function Home() {
         </motion.div>
       </motion.div>
     </DashboardLayout>
+    </>
   );
 }

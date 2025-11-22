@@ -16,6 +16,7 @@ ignorePorts = false
 
 [agent]
 expertMode = true
+integrations = ["javascript_google_analytics:1.0.0"]
 
 [workflows]
 runButton = "Project"

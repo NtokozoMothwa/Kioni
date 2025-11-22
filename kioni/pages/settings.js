@@ -1,4 +1,5 @@
 import DashboardLayout from "../components/DashboardLayout";
+import SEOHead from "../components/SEOHead";
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import { useToast } from "../context/ToastContext";
@@ -51,8 +52,22 @@ export default function Settings() {
     visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
   };
 
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Kioni V2 Settings",
+    "description": "Manage your account settings, notifications, and scanning preferences"
+  };
+
   return (
-    <DashboardLayout>
+    <>
+      <SEOHead
+        title="Settings & Preferences - Kioni V2"
+        description="Configure notifications, subscription plan, automated scanning, and API settings for your Kioni V2 security platform."
+        structuredData={structuredData}
+        url="https://kioni-security.com/settings"
+      />
+      <DashboardLayout>
       <motion.div
         variants={containerVariants}
         initial="hidden"
@@ -187,5 +202,6 @@ export default function Settings() {
         </div>
       </motion.div>
     </DashboardLayout>
+    </>
   );
 }

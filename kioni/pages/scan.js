@@ -1,4 +1,5 @@
 import DashboardLayout from "../components/DashboardLayout";
+import SEOHead from "../components/SEOHead";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { useToast } from "../context/ToastContext";
@@ -100,8 +101,22 @@ export default function ScanPage() {
     visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
   };
 
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "Action",
+    "name": "Network Security Scan",
+    "description": "Perform real-time security analysis on any IP address or domain to identify vulnerabilities and security risks"
+  };
+
   return (
-    <DashboardLayout>
+    <>
+      <SEOHead
+        title="Network Security Scan - Kioni V2"
+        description="Analyze your infrastructure for vulnerabilities, open ports, and security risks in real-time with advanced network scanning capabilities."
+        structuredData={structuredData}
+        url="https://kioni-security.com/scan"
+      />
+      <DashboardLayout>
       <motion.div
         variants={containerVariants}
         initial="hidden"
@@ -243,5 +258,6 @@ export default function ScanPage() {
         )}
       </motion.div>
     </DashboardLayout>
+    </>
   );
 }

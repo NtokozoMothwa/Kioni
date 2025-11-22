@@ -1,4 +1,5 @@
 import DashboardLayout from "../components/DashboardLayout";
+import SEOHead from "../components/SEOHead";
 import { motion } from "framer-motion";
 
 const dummyReports = [
@@ -20,8 +21,22 @@ export default function Reports() {
     visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
   };
 
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "name": "Security Reports",
+    "description": "Comprehensive scan reports with security findings and historical data"
+  };
+
   return (
-    <DashboardLayout>
+    <>
+      <SEOHead
+        title="Security Reports - Kioni V2"
+        description="Download comprehensive scan reports with detailed security findings, risk assessments, and historical data for compliance and decision-making."
+        structuredData={structuredData}
+        url="https://kioni-security.com/reports"
+      />
+      <DashboardLayout>
       <motion.div
         variants={containerVariants}
         initial="hidden"
@@ -65,5 +80,6 @@ export default function Reports() {
         </div>
       </motion.div>
     </DashboardLayout>
+    </>
   );
 }
