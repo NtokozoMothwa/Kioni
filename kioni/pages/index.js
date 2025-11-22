@@ -6,8 +6,25 @@ import SecurityStatus from "../components/SecurityStatus";
 import VerificationIndicator from "../components/VerificationIndicator";
 import ActivityLog from "../components/ActivityLog";
 import { motion } from "framer-motion";
+import { useState, useEffect } from "react";
 
 export default function Home() {
+  const [latestScans, setLatestScans] = useState([]);
+
+  useEffect(() => {
+    // Fetch latest scans from localStorage
+    if (typeof window !== "undefined") {
+      const stored = localStorage.getItem("latestScans");
+      if (stored) {
+        try {
+          setLatestScans(JSON.parse(stored));
+        } catch (e) {
+          console.error("Failed to parse scans from localStorage", e);
+        }
+      }
+    }
+  }, []);
+
   const aiIssues = [
     { issue: "Open Ports Detected", suggestion: "Close unused ports and enable firewall", severity: "High" },
     { issue: "Outdated SSL", suggestion: "Renew SSL certificate", severity: "Medium" },
@@ -105,10 +122,10 @@ export default function Home() {
         </motion.h2>
         <motion.div variants={itemVariants} className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
           <div className="bg-gradient-to-br from-slate-800 via-slate-900 to-slate-900 backdrop-blur-xl p-6 rounded-2xl border border-slate-700 hover:border-blue-500/50 transition-all duration-300">
-            <ScanChart scanName="Website Risk Score" />
+            <ScanChart scan={latestScans[0]} scanName={latestScans[0]?.title || "Website Risk Score"} />
           </div>
           <div className="bg-gradient-to-br from-slate-800 via-slate-900 to-slate-900 backdrop-blur-xl p-6 rounded-2xl border border-slate-700 hover:border-blue-500/50 transition-all duration-300">
-            <ScanChart scanName="Server Risk Score" />
+            <ScanChart scan={latestScans[1]} scanName={latestScans[1]?.title || "Server Risk Score"} />
           </div>
         </motion.div>
         <motion.div variants={itemVariants}>

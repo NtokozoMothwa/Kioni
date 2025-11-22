@@ -30,16 +30,21 @@ export default function ScanPage() {
         throw new Error(data.error || "Scan failed");
       }
 
-      setScans([
-        {
-          title: target,
-          status: "Complete",
-          riskScore: data.riskScore,
-          openPorts: data.openPorts,
-          timestamp: data.timestamp,
-        },
-        ...scans,
-      ]);
+      const newScan = {
+        title: target,
+        status: "Complete",
+        riskScore: data.riskScore,
+        openPorts: data.openPorts,
+        timestamp: data.timestamp,
+      };
+
+      const updatedScans = [newScan, ...scans];
+      setScans(updatedScans);
+
+      // Store in localStorage for dashboard to access
+      if (typeof window !== "undefined") {
+        localStorage.setItem("latestScans", JSON.stringify(updatedScans));
+      }
 
       setTarget("");
     } catch (err) {
