@@ -2,6 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
 /* Modern animations */
 @keyframes pulseGlow {
   0% { box-shadow: 0 0 0px rgba(59, 130, 246, 0.4); }
@@ -80,18 +82,60 @@
   background: rgba(59, 130, 246, 0.8);
 }
 
-/* Global styles */
+/* Typography System */
 html {
   scroll-behavior: smooth;
+  font-family: 'Inter', sans-serif;
 }
 
 body {
   background-color: rgb(3, 7, 18);
   color: white;
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: 0.3px;
 }
 
+/* Headings with Plus Jakarta Sans for stronger impact */
 h1, h2, h3, h4, h5, h6 {
-  font-weight: bold;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  margin-bottom: 0.5em;
+}
+
+h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+h2 {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+h4 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+p {
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.7;
+  font-weight: 400;
+}
+
+p.text-slate-400 {
+  color: rgb(148, 163, 184);
+  font-size: 0.95rem;
+  line-height: 1.6;
 }
 
 /* Input styling */
@@ -105,4 +149,11 @@ select:focus {
 * {
   transition-property: color;
   transition-duration: 200ms;
+}
+
+/* Button styling defaults */
+button {
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  transition: all 0.3s ease;
 }

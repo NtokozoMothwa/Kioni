@@ -24,7 +24,7 @@ export default function DashboardLayout({ children }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1 }}
           >
-            <h1 className="text-5xl font-bold text-center bg-gradient-to-r from-blue-400 via-cyan-300 to-blue-400 bg-clip-text text-transparent">
+            <h1 className="text-6xl font-black text-center bg-gradient-to-r from-blue-400 via-cyan-300 to-blue-400 bg-clip-text text-transparent tracking-tight">
               Kioni V2
             </h1>
           </motion.div>
@@ -32,9 +32,9 @@ export default function DashboardLayout({ children }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5 }}
-            className="text-center text-blue-200 mt-3 text-lg"
+            className="text-center text-slate-300 mt-2 text-lg font-medium tracking-wide"
           >
-            Your AI-powered SME Cybersecurity Autopilot
+            Intelligent Network Security for SMEs
           </motion.p>
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}

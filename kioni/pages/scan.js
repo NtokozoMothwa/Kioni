@@ -110,10 +110,8 @@ export default function ScanPage() {
       >
         {/* Header */}
         <motion.div variants={itemVariants} className="mb-8">
-          <h2 className="text-4xl font-bold text-transparent bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text mb-2">
-            Network Security Scan
-          </h2>
-          <p className="text-slate-400">Perform real-time security analysis on any IP address or domain</p>
+          <h2 className="text-3xl font-bold text-white mb-2">Network Security Scan</h2>
+          <p className="text-slate-400 text-base">Analyze your infrastructure for vulnerabilities, open ports, and security risks in real-time</p>
         </motion.div>
 
         {/* Input Section */}
@@ -122,8 +120,8 @@ export default function ScanPage() {
           className="mb-8 bg-gradient-to-br from-slate-800 via-slate-900 to-slate-900 p-6 rounded-2xl border border-slate-700 backdrop-blur-xl"
         >
           <div className="mb-4">
-            <label className="block text-sm font-semibold text-slate-300 mb-2">
-              Target IP or Domain
+            <label className="block text-sm font-semibold text-slate-200 mb-2 uppercase tracking-wide">
+              Scan Target
             </label>
             <input
               type="text"

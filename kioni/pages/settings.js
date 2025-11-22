@@ -60,10 +60,8 @@ export default function Settings() {
         className="max-w-2xl mx-auto"
       >
         <motion.div variants={itemVariants} className="mb-8">
-          <h2 className="text-4xl font-bold text-transparent bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text mb-2">
-            Settings & Subscription
-          </h2>
-          <p className="text-slate-400">Manage your account and preferences</p>
+          <h2 className="text-3xl font-bold text-white mb-2">Settings & Preferences</h2>
+          <p className="text-slate-400 text-base">Configure notifications, scanning, and account settings</p>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -75,10 +73,10 @@ export default function Settings() {
           >
             <div className="flex items-center gap-3 mb-4">
               <span className="text-3xl">💎</span>
-              <h3 className="text-lg font-bold text-white">Current Plan</h3>
+              <h3 className="text-lg font-semibold text-white">Subscription Plan</h3>
             </div>
-            <p className="text-slate-300 mb-4">You're on the <span className="font-semibold text-blue-300">Free Plan</span></p>
-            <p className="text-sm text-slate-400 mb-6">Upgrade to unlock advanced features and priority support</p>
+            <p className="text-slate-300 mb-3 font-medium">Currently on <span className="text-blue-300">Free Plan</span></p>
+            <p className="text-sm text-slate-400 mb-6 leading-relaxed">Unlock unlimited scans, advanced reporting, and priority support with a paid plan</p>
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
@@ -96,7 +94,7 @@ export default function Settings() {
           >
             <div className="flex items-center gap-3 mb-4">
               <span className="text-3xl">🔔</span>
-              <h3 className="text-lg font-bold text-white">Notifications</h3>
+              <h3 className="text-lg font-semibold text-white">Notifications</h3>
             </div>
             {isClient && (
               <>
@@ -134,8 +132,8 @@ export default function Settings() {
             className="group bg-gradient-to-br from-slate-800 via-slate-900 to-slate-900 p-6 rounded-2xl border border-slate-700 hover:border-blue-500/50 transition-all duration-300 backdrop-blur-xl hover:shadow-2xl hover:shadow-blue-500/20"
           >
             <div className="flex items-center gap-3 mb-4">
-              <span className="text-3xl">🔐</span>
-              <h3 className="text-lg font-bold text-white">Auto Scan</h3>
+              <span className="text-3xl">🔄</span>
+              <h3 className="text-lg font-semibold text-white">Automated Scanning</h3>
             </div>
             {isClient && (
               <>
@@ -174,10 +172,10 @@ export default function Settings() {
           >
             <div className="flex items-center gap-3 mb-4">
               <span className="text-3xl">🔑</span>
-              <h3 className="text-lg font-bold text-white">API Keys</h3>
+              <h3 className="text-lg font-semibold text-white">API Configuration</h3>
             </div>
-            <p className="text-slate-300 mb-4">Manage your API credentials and integrations</p>
-            <p className="text-sm text-slate-400 mb-6">Create and revoke API tokens</p>
+            <p className="text-slate-300 mb-3 font-medium">Manage API access</p>
+            <p className="text-sm text-slate-400 mb-6 leading-relaxed">Generate and manage API tokens for programmatic access</p>
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}

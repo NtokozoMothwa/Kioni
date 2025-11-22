@@ -71,6 +71,11 @@ export default function Home() {
         animate="visible"
         className="mb-8"
       >
+        <motion.div variants={itemVariants} className="mb-6 text-center">
+          <h2 className="text-3xl font-bold text-white mb-1">Your Security Dashboard</h2>
+          <p className="text-slate-400 text-base">Real-time monitoring and AI-powered risk assessment</p>
+        </motion.div>
+
         <motion.div variants={itemVariants} className="flex justify-center mb-8">
           <TrustBadge level="High" percentage={94} />
         </motion.div>
@@ -87,45 +92,45 @@ export default function Home() {
             whileHover={{ scale: 1.05, y: -5 }}
             className="group bg-gradient-to-br from-slate-800 via-slate-900 to-slate-900 p-6 rounded-2xl border border-slate-700 hover:border-blue-500/50 transition-all duration-300 backdrop-blur-xl hover:shadow-2xl hover:shadow-blue-500/20"
           >
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-blue-300 font-semibold">System Health</h3>
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="text-blue-300 font-semibold text-sm uppercase tracking-wide">System Health</h3>
               <span className="text-2xl">💚</span>
             </div>
-            <p className="text-4xl font-bold text-white mb-1">98%</p>
-            <p className="text-blue-200 text-sm">All systems operational</p>
+            <p className="text-4xl font-bold text-white mb-2">98%</p>
+            <p className="text-slate-400 text-sm">All systems running smoothly</p>
           </motion.div>
 
           <motion.div
             whileHover={{ scale: 1.05, y: -5 }}
             className="group bg-gradient-to-br from-slate-800 via-slate-900 to-slate-900 p-6 rounded-2xl border border-slate-700 hover:border-green-500/50 transition-all duration-300 backdrop-blur-xl hover:shadow-2xl hover:shadow-green-500/20"
           >
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-green-300 font-semibold">Compliance</h3>
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="text-green-300 font-semibold text-sm uppercase tracking-wide">Compliance Status</h3>
               <span className="text-2xl">✅</span>
             </div>
-            <p className="text-4xl font-bold text-white mb-1">100%</p>
-            <p className="text-green-200 text-sm">Industry standards met</p>
+            <p className="text-4xl font-bold text-white mb-2">100%</p>
+            <p className="text-slate-400 text-sm">Meeting security standards</p>
           </motion.div>
 
           <motion.div
             whileHover={{ scale: 1.05, y: -5 }}
             className="group bg-gradient-to-br from-slate-800 via-slate-900 to-slate-900 p-6 rounded-2xl border border-slate-700 hover:border-purple-500/50 transition-all duration-300 backdrop-blur-xl hover:shadow-2xl hover:shadow-purple-500/20"
           >
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-purple-300 font-semibold">Last Scan</h3>
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="text-purple-300 font-semibold text-sm uppercase tracking-wide">Latest Scan</h3>
               <span className="text-2xl">📊</span>
             </div>
             {latestScans.length > 0 ? (
               <>
-                <p className="text-4xl font-bold text-white mb-1">
+                <p className="text-4xl font-bold text-white mb-2">
                   {Math.floor((Date.now() - new Date(latestScans[0].timestamp).getTime()) / 60000)}m ago
                 </p>
-                <p className="text-purple-200 text-sm truncate">{latestScans[0].title}</p>
+                <p className="text-slate-400 text-sm truncate">{latestScans[0].title}</p>
               </>
             ) : (
               <>
-                <p className="text-4xl font-bold text-white mb-1">Never</p>
-                <p className="text-purple-200 text-sm">Run your first scan</p>
+                <p className="text-4xl font-bold text-white mb-2">Never</p>
+                <p className="text-slate-400 text-sm">Start your first scan</p>
               </>
             )}
           </motion.div>
@@ -139,9 +144,10 @@ export default function Home() {
         animate="visible"
         className="mb-8"
       >
-        <motion.h2 variants={itemVariants} className="text-4xl font-bold mb-6 text-transparent bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text">
-          Security Intelligence
-        </motion.h2>
+        <motion.div variants={itemVariants} className="mb-6">
+          <h2 className="text-3xl font-bold text-white mb-1">Security Intelligence</h2>
+          <p className="text-slate-400 text-base">Monitor risk trends and security metrics across your targets</p>
+        </motion.div>
         <motion.div variants={itemVariants} className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
           <div className="bg-gradient-to-br from-slate-800 via-slate-900 to-slate-900 backdrop-blur-xl p-6 rounded-2xl border border-slate-700 hover:border-blue-500/50 transition-all duration-300">
             <ScanChart scan={latestScans[0]} scanName={latestScans[0]?.title || "Website Risk Score"} />
@@ -161,9 +167,10 @@ export default function Home() {
         initial="hidden"
         animate="visible"
       >
-        <motion.h2 variants={itemVariants} className="text-4xl font-bold mb-6 text-transparent bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text">
-          AI-Powered Recommendations
-        </motion.h2>
+        <motion.div variants={itemVariants} className="mb-6">
+          <h2 className="text-3xl font-bold text-white mb-1">Security Recommendations</h2>
+          <p className="text-slate-400 text-base">AI-powered insights and actionable remediation steps</p>
+        </motion.div>
         <motion.div variants={itemVariants} className="space-y-4">
           {aiIssues.map((issue, idx) => (
             <RemediationCard

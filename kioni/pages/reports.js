@@ -29,10 +29,8 @@ export default function Reports() {
         className="max-w-2xl mx-auto"
       >
         <motion.div variants={itemVariants} className="mb-8">
-          <h2 className="text-4xl font-bold text-transparent bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text mb-2">
-            Security Reports
-          </h2>
-          <p className="text-slate-400">Download and review your security scan reports</p>
+          <h2 className="text-3xl font-bold text-white mb-2">Security Reports</h2>
+          <p className="text-slate-400 text-base">Download comprehensive scan reports and historical security data</p>
         </motion.div>
 
         <div className="space-y-4">
@@ -48,8 +46,11 @@ export default function Reports() {
                   <span className="text-xl">📊</span>
                 </div>
                 <div>
-                  <h3 className="font-bold text-white">{report.name}</h3>
-                  <p className="text-sm text-slate-400 capitalize">{report.type} scan</p>
+                  <h3 className="font-semibold text-white">{report.name}</h3>
+                  <p className="text-sm text-slate-400 capitalize mt-1">
+                    <span className="inline-block bg-slate-700/50 px-2 py-1 rounded">{report.type} scan</span>
+                    <span className="ml-2 text-blue-400 font-medium">Risk: {report.riskScore}%</span>
+                  </p>
                 </div>
               </div>
               <motion.button
