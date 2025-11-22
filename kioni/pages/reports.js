@@ -44,8 +44,8 @@ export default function Reports() {
         className="max-w-2xl mx-auto"
       >
         <motion.div variants={itemVariants} className="mb-8">
-          <h2 className="text-3xl font-bold text-white mb-2">Intelligence Reports</h2>
-          <p className="text-slate-400 text-base">Contextual threat analysis reports with automated remediation workflows</p>
+          <h2 className="text-3xl font-bold text-white mb-2">Security Reports</h2>
+          <p className="text-slate-300 text-base">View all your past scans and security assessments in one place</p>
         </motion.div>
 
         <div className="space-y-4">

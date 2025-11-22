@@ -94,8 +94,8 @@ export default function Home() {
         className="mb-8"
       >
         <motion.div variants={itemVariants} className="mb-6 text-center">
-          <h2 className="text-3xl font-bold text-white mb-1">Contextual Intelligence Dashboard</h2>
-          <p className="text-slate-400 text-base">Automated threat detection and real-time operational insights</p>
+          <h2 className="text-3xl font-bold text-white mb-1">Your Security Intelligence Center</h2>
+          <p className="text-slate-300 text-base">Monitor your operations in real-time with automated threat detection and intelligent insights</p>
         </motion.div>
 
         <motion.div variants={itemVariants} className="flex justify-center mb-8">
@@ -115,11 +115,11 @@ export default function Home() {
             className="group glass-effect-cyan bg-kioni-indigo-light border-kioni-cyan/50 p-6 rounded-2xl hover:neon-pulse transition-all duration-300"
           >
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-kioni-cyan font-semibold text-sm uppercase tracking-wide">System Intelligence</h3>
+              <h3 className="text-kioni-cyan font-semibold text-sm uppercase tracking-wide">System Health</h3>
               <span className="text-2xl">🧠</span>
             </div>
             <p className="text-4xl font-bold text-white mb-2">98%</p>
-            <p className="text-slate-300 text-sm">Operational efficiency maintained</p>
+            <p className="text-slate-300 text-sm">Everything is running smoothly</p>
           </motion.div>
 
           <motion.div
@@ -127,11 +127,11 @@ export default function Home() {
             className="group glass-effect bg-kioni-indigo-light border-kioni-green/50 p-6 rounded-2xl transition-all duration-300 hover:border-kioni-green hover:shadow-lg hover:shadow-kioni-green/20"
           >
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-kioni-green font-semibold text-sm uppercase tracking-wide">Risk Posture</h3>
+              <h3 className="text-kioni-green font-semibold text-sm uppercase tracking-wide">Security Status</h3>
               <span className="text-2xl">🛡️</span>
             </div>
             <p className="text-4xl font-bold text-white mb-2">Protected</p>
-            <p className="text-slate-300 text-sm">All critical assets secured</p>
+            <p className="text-slate-300 text-sm">Your systems are secure and compliant</p>
           </motion.div>
 
           <motion.div
@@ -167,8 +167,8 @@ export default function Home() {
         className="mb-8"
       >
         <motion.div variants={itemVariants} className="mb-6">
-          <h2 className="text-3xl font-bold text-white mb-1">Threat Intelligence</h2>
-          <p className="text-slate-400 text-base">Real-time context analysis and automated threat correlation</p>
+          <h2 className="text-3xl font-bold text-white mb-1">Recent Findings</h2>
+          <p className="text-slate-300 text-base">Latest scan results and recommendations to keep you protected</p>
         </motion.div>
         <motion.div variants={itemVariants} className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
           <div className="glass-effect-cyan bg-kioni-indigo-light border-kioni-cyan/50 p-6 rounded-2xl hover:border-kioni-cyan transition-all duration-300">
@@ -190,8 +190,8 @@ export default function Home() {
         animate="visible"
       >
         <motion.div variants={itemVariants} className="mb-6">
-          <h2 className="text-3xl font-bold text-white mb-1">Intelligent Remediation</h2>
-          <p className="text-slate-400 text-base">Automated response workflows and contextual guidance</p>
+          <h2 className="text-3xl font-bold text-white mb-1">What You Should Do</h2>
+          <p className="text-slate-300 text-base">Actionable recommendations to strengthen your security posture</p>
         </motion.div>
         <motion.div variants={itemVariants} className="space-y-4">
           {aiIssues.map((issue, idx) => (

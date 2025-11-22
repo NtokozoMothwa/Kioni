@@ -75,8 +75,8 @@ export default function Settings() {
         className="max-w-2xl mx-auto"
       >
         <motion.div variants={itemVariants} className="mb-8">
-          <h2 className="text-3xl font-bold text-white mb-2">Platform Configuration</h2>
-          <p className="text-slate-400 text-base">Customize intelligence automation, notifications, and system integrations</p>
+          <h2 className="text-3xl font-bold text-white mb-2">Settings</h2>
+          <p className="text-slate-300 text-base">Personalize your experience and choose how you want to be notified about important security updates</p>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -90,8 +90,8 @@ export default function Settings() {
               <span className="text-3xl">💎</span>
               <h3 className="text-lg font-semibold text-white">Subscription Plan</h3>
             </div>
-            <p className="text-slate-300 mb-3 font-medium">Currently on <span className="text-blue-300">Intelligence Tier</span></p>
-            <p className="text-sm text-slate-400 mb-6 leading-relaxed">Unlock contextual intelligence automation, advanced threat correlation, and enterprise support</p>
+            <p className="text-slate-300 mb-3 font-medium">You're on the <span className="text-kioni-gold">Professional Plan</span></p>
+            <p className="text-sm text-slate-300 mb-6 leading-relaxed">Advanced threat detection, unlimited scans, and priority support</p>
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
@@ -121,7 +121,7 @@ export default function Settings() {
                       onChange={(e) => handleSettingChange("notifications", e.target.checked)}
                       className="w-4 h-4 rounded"
                     />
-                    <span className="text-sm text-slate-300">App Notifications</span>
+                    <span className="text-sm text-slate-300">Notify me of security alerts</span>
                   </label>
                   <label className="flex items-center gap-3 cursor-pointer">
                     <input
@@ -130,7 +130,7 @@ export default function Settings() {
                       onChange={(e) => handleSettingChange("emailAlerts", e.target.checked)}
                       className="w-4 h-4 rounded"
                     />
-                    <span className="text-sm text-slate-300">Email Alerts</span>
+                    <span className="text-sm text-slate-300">Send me email notifications</span>
                   </label>
                 </div>
                 <p className="text-sm text-slate-400">
@@ -159,11 +159,11 @@ export default function Settings() {
                     onChange={(e) => handleSettingChange("autoScan", e.target.checked)}
                     className="w-4 h-4 rounded"
                   />
-                  <span className="text-sm text-slate-300">Enable automated threat assessment</span>
+                  <span className="text-sm text-slate-300">Automatically scan my systems</span>
                 </label>
                 {settings.autoScan && (
                   <div>
-                    <label className="text-xs text-slate-400 mb-2 block">Assess every {settings.scanInterval} hours</label>
+                    <label className="text-xs text-slate-300 mb-2 block">Check security every {settings.scanInterval} hours</label>
                     <input
                       type="range"
                       min="1"
@@ -187,10 +187,10 @@ export default function Settings() {
           >
             <div className="flex items-center gap-3 mb-4">
               <span className="text-3xl">🔑</span>
-              <h3 className="text-lg font-semibold text-white">API Configuration</h3>
+              <h3 className="text-lg font-semibold text-white">API Keys</h3>
             </div>
-            <p className="text-slate-300 mb-3 font-medium">Manage API access</p>
-            <p className="text-sm text-slate-400 mb-6 leading-relaxed">Generate and manage API tokens for programmatic access</p>
+            <p className="text-slate-300 mb-3 font-medium">Connect with your tools</p>
+            <p className="text-sm text-slate-300 mb-6 leading-relaxed">Create API keys to integrate KIONI with your existing security tools</p>
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}

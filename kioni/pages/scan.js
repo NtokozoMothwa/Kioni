@@ -125,8 +125,8 @@ export default function ScanPage() {
       >
         {/* Header */}
         <motion.div variants={itemVariants} className="mb-8">
-          <h2 className="text-3xl font-bold text-white mb-2">Threat Assessment Engine</h2>
-          <p className="text-slate-400 text-base">Contextual intelligence for precise threat detection and asset vulnerability analysis</p>
+          <h2 className="text-3xl font-bold text-white mb-2">Run a Security Check</h2>
+          <p className="text-slate-300 text-base">Scan your network or website to find vulnerabilities and threats. Just enter the address below.</p>
         </motion.div>
 
         {/* Input Section */}
@@ -136,11 +136,11 @@ export default function ScanPage() {
         >
           <div className="mb-4">
             <label className="block text-sm font-semibold text-slate-200 mb-2 uppercase tracking-wide">
-              Assessment Target
+              What do you want to scan?
             </label>
             <input
               type="text"
-              placeholder="e.g., example.com or 192.168.1.1"
+              placeholder="Enter your website URL or IP address (e.g., example.com or 192.168.1.1)"
               value={target}
               onChange={(e) => setTarget(e.target.value)}
               onKeyPress={handleKeyPress}
@@ -156,7 +156,9 @@ export default function ScanPage() {
               className="mb-4 p-4 bg-red-500/20 border border-red-500/50 rounded-lg text-red-300 text-sm flex items-center gap-2"
             >
               <span className="text-xl">⚠️</span>
-              {error}
+              <div>
+                <strong>Hmm, something's not right:</strong> {error}
+              </div>
             </motion.div>
           )}
 
@@ -181,7 +183,8 @@ export default function ScanPage() {
         {/* Results Section */}
         {scans.length > 0 && (
           <motion.div variants={itemVariants}>
-            <h3 className="text-2xl font-bold text-white mb-4">Scan Results</h3>
+            <h3 className="text-2xl font-bold text-white mb-4">Your Scan Results</h3>
+            <p className="text-slate-300 mb-4">Here's what we found:</p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {scans.map((scan, index) => (
                 <motion.div

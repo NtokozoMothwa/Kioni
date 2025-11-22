@@ -21,7 +21,7 @@ export default function RemediationCard({ issue, suggestion, severity }) {
           <span className="text-2xl mt-0.5">{config.icon}</span>
           <div>
             <h3 className="font-bold text-lg text-white">{issue}</h3>
-            <p className="text-white/80 text-sm mt-1">{suggestion}</p>
+            <p className="text-white/80 text-sm mt-2 leading-relaxed">💡 {suggestion}</p>
           </div>
         </div>
         <span className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap ml-2 ${config.badge}`}>
