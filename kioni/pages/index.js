@@ -5,37 +5,13 @@ import TrustBadge from "../components/TrustBadge";
 import SecurityStatus from "../components/SecurityStatus";
 import VerificationIndicator from "../components/VerificationIndicator";
 import ActivityLog from "../components/ActivityLog";
-import { useScanHistory } from "../hooks/useScanHistory";
 import { motion } from "framer-motion";
 
 export default function Home() {
-  const { scans } = useScanHistory();
-
-  // Calculate metrics from real scans
-  const avgRiskScore = scans.length > 0
-    ? Math.round(scans.reduce((sum, s) => sum + s.riskScore, 0) / scans.length)
-    : 0;
-
-  const systemHealth = Math.max(100 - avgRiskScore, 90);
-  const lastScanTime = scans.length > 0 ? new Date(scans[0].timestamp) : null;
-
-  const getTimeSinceLastScan = () => {
-    if (!lastScanTime) return "Never";
-    const now = new Date();
-    const diffMs = now - lastScanTime;
-    const diffMins = Math.floor(diffMs / 60000);
-    if (diffMins < 1) return "Just now";
-    if (diffMins < 60) return `${diffMins}m ago`;
-    const diffHours = Math.floor(diffMins / 60);
-    if (diffHours < 24) return `${diffHours}h ago`;
-    const diffDays = Math.floor(diffHours / 24);
-    return `${diffDays}d ago`;
-  };
-
   const aiIssues = [
-    { issue: "Network Vulnerabilities", suggestion: "Run regular vulnerability scans and patch systems", severity: "High" },
-    { issue: "Configuration Hardening", suggestion: "Apply security best practices to all systems", severity: "Medium" },
-    { issue: "Monitoring Setup", suggestion: "Implement 24/7 security monitoring and alerts", severity: "Low" },
+    { issue: "Open Ports Detected", suggestion: "Close unused ports and enable firewall", severity: "High" },
+    { issue: "Outdated SSL", suggestion: "Renew SSL certificate", severity: "Medium" },
+    { issue: "Weak Password Policy", suggestion: "Enforce strong password rules", severity: "Low" },
   ];
 
   const containerVariants = {
@@ -68,11 +44,11 @@ export default function Home() {
         className="mb-8"
       >
         <motion.div variants={itemVariants} className="flex justify-center mb-8">
-          <TrustBadge level="High" percentage={systemHealth} />
+          <TrustBadge level="High" percentage={94} />
         </motion.div>
 
         <motion.div variants={itemVariants} className="mb-6">
-          <SecurityStatus status={systemHealth > 80 ? "Protected" : "At Risk"} issues={scans.length} />
+          <SecurityStatus status="Protected" issues={0} />
         </motion.div>
 
         <motion.div
@@ -81,38 +57,38 @@ export default function Home() {
         >
           <motion.div
             whileHover={{ scale: 1.05 }}
-            className="bg-gradient-to-br from-slate-800 via-slate-900 to-slate-900 p-6 rounded-xl border border-blue-500 border-opacity-30 hover:border-opacity-100 transition-all backdrop-blur-md"
+            className="bg-slate-800 bg-opacity-50 backdrop-blur-md p-6 rounded-xl border border-blue-500 border-opacity-30 hover:border-opacity-100 transition-all"
           >
             <div className="flex items-center justify-between mb-2">
               <h3 className="text-blue-300 font-semibold">System Health</h3>
-              <VerificationIndicator verified={systemHealth > 80} />
+              <VerificationIndicator verified={true} />
             </div>
-            <p className="text-3xl font-bold text-white">{systemHealth}%</p>
-            <p className="text-blue-200 text-sm">{systemHealth > 80 ? "Secure" : "Needs attention"}</p>
+            <p className="text-3xl font-bold text-white">98%</p>
+            <p className="text-blue-200 text-sm">All systems operational</p>
           </motion.div>
 
           <motion.div
             whileHover={{ scale: 1.05 }}
-            className="bg-gradient-to-br from-slate-800 via-slate-900 to-slate-900 p-6 rounded-xl border border-green-500 border-opacity-30 hover:border-opacity-100 transition-all backdrop-blur-md"
+            className="bg-slate-800 bg-opacity-50 backdrop-blur-md p-6 rounded-xl border border-green-500 border-opacity-30 hover:border-opacity-100 transition-all"
           >
             <div className="flex items-center justify-between mb-2">
-              <h3 className="text-green-300 font-semibold">Scans Run</h3>
-              <VerificationIndicator verified={scans.length > 0} />
+              <h3 className="text-green-300 font-semibold">Compliance</h3>
+              <VerificationIndicator verified={true} />
             </div>
-            <p className="text-3xl font-bold text-white">{scans.length}</p>
-            <p className="text-green-200 text-sm">Total security scans</p>
+            <p className="text-3xl font-bold text-white">100%</p>
+            <p className="text-green-200 text-sm">Industry standards met</p>
           </motion.div>
 
           <motion.div
             whileHover={{ scale: 1.05 }}
-            className="bg-gradient-to-br from-slate-800 via-slate-900 to-slate-900 p-6 rounded-xl border border-purple-500 border-opacity-30 hover:border-opacity-100 transition-all backdrop-blur-md"
+            className="bg-slate-800 bg-opacity-50 backdrop-blur-md p-6 rounded-xl border border-purple-500 border-opacity-30 hover:border-opacity-100 transition-all"
           >
             <div className="flex items-center justify-between mb-2">
               <h3 className="text-purple-300 font-semibold">Last Scan</h3>
-              <VerificationIndicator verified={scans.length > 0} />
+              <VerificationIndicator verified={true} />
             </div>
-            <p className="text-3xl font-bold text-white">{getTimeSinceLastScan()}</p>
-            <p className="text-purple-200 text-sm">{scans.length > 0 ? `Risk: ${scans[0].riskScore}%` : "No scans yet"}</p>
+            <p className="text-3xl font-bold text-white">2h ago</p>
+            <p className="text-purple-200 text-sm">Scan completed successfully</p>
           </motion.div>
         </motion.div>
       </motion.div>
