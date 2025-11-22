@@ -66,8 +66,8 @@ export default function Home() {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "Kioni V2",
-    "description": "AI-powered cybersecurity platform for SMEs with real-time vulnerability scanning and security intelligence",
+    "name": "KIONI",
+    "description": "Africa's most advanced Contextual Intelligence & Operations Automation Platform. Real-time security intelligence and automated threat response.",
     "url": "https://kioni-security.com",
     "applicationCategory": "SecurityApplication",
     "offers": {
@@ -80,8 +80,8 @@ export default function Home() {
   return (
     <>
       <SEOHead
-        title="Dashboard - Kioni V2"
-        description="Monitor your security posture with real-time risk assessment, compliance status, and AI-powered security recommendations."
+        title="Dashboard - KIONI | Contextual Intelligence Platform"
+        description="Real-time contextual intelligence and automated threat response. Monitor security posture with AI-powered insights designed for African enterprises."
         structuredData={structuredData}
         url="https://kioni-security.com"
       />
@@ -94,8 +94,8 @@ export default function Home() {
         className="mb-8"
       >
         <motion.div variants={itemVariants} className="mb-6 text-center">
-          <h2 className="text-3xl font-bold text-white mb-1">Your Security Dashboard</h2>
-          <p className="text-slate-400 text-base">Real-time monitoring and AI-powered risk assessment</p>
+          <h2 className="text-3xl font-bold text-white mb-1">Contextual Intelligence Dashboard</h2>
+          <p className="text-slate-400 text-base">Automated threat detection and real-time operational insights</p>
         </motion.div>
 
         <motion.div variants={itemVariants} className="flex justify-center mb-8">
@@ -115,11 +115,11 @@ export default function Home() {
             className="group bg-gradient-to-br from-slate-800 via-slate-900 to-slate-900 p-6 rounded-2xl border border-slate-700 hover:border-blue-500/50 transition-all duration-300 backdrop-blur-xl hover:shadow-2xl hover:shadow-blue-500/20"
           >
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-blue-300 font-semibold text-sm uppercase tracking-wide">System Health</h3>
-              <span className="text-2xl">💚</span>
+              <h3 className="text-blue-300 font-semibold text-sm uppercase tracking-wide">System Intelligence</h3>
+              <span className="text-2xl">🧠</span>
             </div>
             <p className="text-4xl font-bold text-white mb-2">98%</p>
-            <p className="text-slate-400 text-sm">All systems running smoothly</p>
+            <p className="text-slate-400 text-sm">Operational efficiency maintained</p>
           </motion.div>
 
           <motion.div
@@ -127,11 +127,11 @@ export default function Home() {
             className="group bg-gradient-to-br from-slate-800 via-slate-900 to-slate-900 p-6 rounded-2xl border border-slate-700 hover:border-green-500/50 transition-all duration-300 backdrop-blur-xl hover:shadow-2xl hover:shadow-green-500/20"
           >
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-green-300 font-semibold text-sm uppercase tracking-wide">Compliance Status</h3>
-              <span className="text-2xl">✅</span>
+              <h3 className="text-green-300 font-semibold text-sm uppercase tracking-wide">Risk Posture</h3>
+              <span className="text-2xl">🛡️</span>
             </div>
-            <p className="text-4xl font-bold text-white mb-2">100%</p>
-            <p className="text-slate-400 text-sm">Meeting security standards</p>
+            <p className="text-4xl font-bold text-white mb-2">Protected</p>
+            <p className="text-slate-400 text-sm">All critical assets secured</p>
           </motion.div>
 
           <motion.div
@@ -139,8 +139,8 @@ export default function Home() {
             className="group bg-gradient-to-br from-slate-800 via-slate-900 to-slate-900 p-6 rounded-2xl border border-slate-700 hover:border-purple-500/50 transition-all duration-300 backdrop-blur-xl hover:shadow-2xl hover:shadow-purple-500/20"
           >
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-purple-300 font-semibold text-sm uppercase tracking-wide">Latest Scan</h3>
-              <span className="text-2xl">📊</span>
+              <h3 className="text-purple-300 font-semibold text-sm uppercase tracking-wide">Latest Assessment</h3>
+              <span className="text-2xl">🔍</span>
             </div>
             {latestScans.length > 0 ? (
               <>
@@ -151,8 +151,8 @@ export default function Home() {
               </>
             ) : (
               <>
-                <p className="text-4xl font-bold text-white mb-2">Never</p>
-                <p className="text-slate-400 text-sm">Start your first scan</p>
+                <p className="text-4xl font-bold text-white mb-2">Ready</p>
+                <p className="text-slate-400 text-sm">Run your first assessment</p>
               </>
             )}
           </motion.div>
@@ -167,8 +167,8 @@ export default function Home() {
         className="mb-8"
       >
         <motion.div variants={itemVariants} className="mb-6">
-          <h2 className="text-3xl font-bold text-white mb-1">Security Intelligence</h2>
-          <p className="text-slate-400 text-base">Monitor risk trends and security metrics across your targets</p>
+          <h2 className="text-3xl font-bold text-white mb-1">Threat Intelligence</h2>
+          <p className="text-slate-400 text-base">Real-time context analysis and automated threat correlation</p>
         </motion.div>
         <motion.div variants={itemVariants} className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
           <div className="bg-gradient-to-br from-slate-800 via-slate-900 to-slate-900 backdrop-blur-xl p-6 rounded-2xl border border-slate-700 hover:border-blue-500/50 transition-all duration-300">
@@ -190,8 +190,8 @@ export default function Home() {
         animate="visible"
       >
         <motion.div variants={itemVariants} className="mb-6">
-          <h2 className="text-3xl font-bold text-white mb-1">Security Recommendations</h2>
-          <p className="text-slate-400 text-base">AI-powered insights and actionable remediation steps</p>
+          <h2 className="text-3xl font-bold text-white mb-1">Intelligent Remediation</h2>
+          <p className="text-slate-400 text-base">Automated response workflows and contextual guidance</p>
         </motion.div>
         <motion.div variants={itemVariants} className="space-y-4">
           {aiIssues.map((issue, idx) => (

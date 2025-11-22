@@ -31,8 +31,8 @@ export default function Reports() {
   return (
     <>
       <SEOHead
-        title="Security Reports - Kioni V2"
-        description="Download comprehensive scan reports with detailed security findings, risk assessments, and historical data for compliance and decision-making."
+        title="Intelligence Reports - KIONI"
+        description="Comprehensive threat intelligence reports with contextual analysis, risk assessments, and automated remediation guidance."
         structuredData={structuredData}
         url="https://kioni-security.com/reports"
       />
@@ -44,8 +44,8 @@ export default function Reports() {
         className="max-w-2xl mx-auto"
       >
         <motion.div variants={itemVariants} className="mb-8">
-          <h2 className="text-3xl font-bold text-white mb-2">Security Reports</h2>
-          <p className="text-slate-400 text-base">Download comprehensive scan reports and historical security data</p>
+          <h2 className="text-3xl font-bold text-white mb-2">Intelligence Reports</h2>
+          <p className="text-slate-400 text-base">Contextual threat analysis reports with automated remediation workflows</p>
         </motion.div>
 
         <div className="space-y-4">

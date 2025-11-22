@@ -104,15 +104,15 @@ export default function ScanPage() {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Action",
-    "name": "Network Security Scan",
-    "description": "Perform real-time security analysis on any IP address or domain to identify vulnerabilities and security risks"
+    "name": "Threat Assessment",
+    "description": "Contextual intelligence analysis for comprehensive threat detection and asset vulnerability assessment"
   };
 
   return (
     <>
       <SEOHead
-        title="Network Security Scan - Kioni V2"
-        description="Analyze your infrastructure for vulnerabilities, open ports, and security risks in real-time with advanced network scanning capabilities."
+        title="Threat Assessment - KIONI"
+        description="Automated threat assessment and contextual analysis. Identify vulnerabilities with precision intelligence designed for enterprise operations."
         structuredData={structuredData}
         url="https://kioni-security.com/scan"
       />
@@ -125,8 +125,8 @@ export default function ScanPage() {
       >
         {/* Header */}
         <motion.div variants={itemVariants} className="mb-8">
-          <h2 className="text-3xl font-bold text-white mb-2">Network Security Scan</h2>
-          <p className="text-slate-400 text-base">Analyze your infrastructure for vulnerabilities, open ports, and security risks in real-time</p>
+          <h2 className="text-3xl font-bold text-white mb-2">Threat Assessment Engine</h2>
+          <p className="text-slate-400 text-base">Contextual intelligence for precise threat detection and asset vulnerability analysis</p>
         </motion.div>
 
         {/* Input Section */}
@@ -136,7 +136,7 @@ export default function ScanPage() {
         >
           <div className="mb-4">
             <label className="block text-sm font-semibold text-slate-200 mb-2 uppercase tracking-wide">
-              Scan Target
+              Assessment Target
             </label>
             <input
               type="text"

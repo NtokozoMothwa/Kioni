@@ -25,7 +25,7 @@ export default function DashboardLayout({ children }) {
             transition={{ duration: 1 }}
           >
             <h1 className="text-6xl font-black text-center bg-gradient-to-r from-blue-400 via-cyan-300 to-blue-400 bg-clip-text text-transparent tracking-tight">
-              Kioni V2
+              KIONI
             </h1>
           </motion.div>
           <motion.p
@@ -34,7 +34,7 @@ export default function DashboardLayout({ children }) {
             transition={{ delay: 0.5 }}
             className="text-center text-slate-300 mt-2 text-lg font-medium tracking-wide"
           >
-            Intelligent Network Security for SMEs
+            Intelligence for a Safer, Smarter Africa
           </motion.p>
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
@@ -42,11 +42,11 @@ export default function DashboardLayout({ children }) {
             transition={{ delay: 1 }}
             className="flex justify-center mt-3 gap-2"
           >
-            <div className="px-3 py-1 rounded-full bg-green-500 bg-opacity-20 border border-green-400 text-green-300 text-xs font-semibold">
-              ✓ Enterprise Grade
-            </div>
             <div className="px-3 py-1 rounded-full bg-blue-500 bg-opacity-20 border border-blue-400 text-blue-300 text-xs font-semibold">
-              🔒 Security First
+              🧠 Contextual Intelligence
+            </div>
+            <div className="px-3 py-1 rounded-full bg-cyan-500 bg-opacity-20 border border-cyan-400 text-cyan-300 text-xs font-semibold">
+              ⚡ Automation Enabled
             </div>
           </motion.div>
         </header>

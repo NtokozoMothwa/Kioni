@@ -2,8 +2,8 @@ import Head from 'next/head';
 import Script from 'next/script';
 
 export default function SEOHead({ 
-  title = 'Kioni V2 - AI-Powered SME Cybersecurity Autopilot',
-  description = 'Intelligent network security platform for small and medium enterprises. Real-time vulnerability scanning, AI-powered risk assessment, and security recommendations.',
+  title = 'KIONI - Contextual Intelligence & Operations Automation Platform',
+  description = 'Africa\'s most advanced intelligence platform. Real-time threat detection, automated response, and contextual security insights for enterprise operations.',
   image = '/og-image.png',
   url = 'https://kioni-security.com',
   type = 'website',
@@ -20,7 +20,7 @@ export default function SEOHead({
         <meta httpEquiv="X-UA-Compatible" content="ie=edge" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="description" content={description} />
-        <meta name="keywords" content="cybersecurity, SME, network security, vulnerability scanning, security platform, AI security" />
+        <meta name="keywords" content="contextual intelligence, threat detection, operations automation, security platform, African enterprise, automated response" />
         <meta name="author" content="Kioni Security" />
         <meta name="robots" content="index, follow" />
         <meta name="language" content="English" />
@@ -33,7 +33,7 @@ export default function SEOHead({
         <meta property="og:image" content={image} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta property="og:site_name" content="Kioni V2" />
+        <meta property="og:site_name" content="KIONI" />
         <meta property="og:locale" content="en_US" />
         
         {/* Twitter */}

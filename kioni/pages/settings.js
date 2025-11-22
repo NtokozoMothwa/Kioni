@@ -62,8 +62,8 @@ export default function Settings() {
   return (
     <>
       <SEOHead
-        title="Settings & Preferences - Kioni V2"
-        description="Configure notifications, subscription plan, automated scanning, and API settings for your Kioni V2 security platform."
+        title="Settings & Preferences - KIONI"
+        description="Configure automation workflows, intelligence assessment settings, and API access for your KIONI contextual intelligence platform."
         structuredData={structuredData}
         url="https://kioni-security.com/settings"
       />
@@ -75,8 +75,8 @@ export default function Settings() {
         className="max-w-2xl mx-auto"
       >
         <motion.div variants={itemVariants} className="mb-8">
-          <h2 className="text-3xl font-bold text-white mb-2">Settings & Preferences</h2>
-          <p className="text-slate-400 text-base">Configure notifications, scanning, and account settings</p>
+          <h2 className="text-3xl font-bold text-white mb-2">Platform Configuration</h2>
+          <p className="text-slate-400 text-base">Customize intelligence automation, notifications, and system integrations</p>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -90,8 +90,8 @@ export default function Settings() {
               <span className="text-3xl">💎</span>
               <h3 className="text-lg font-semibold text-white">Subscription Plan</h3>
             </div>
-            <p className="text-slate-300 mb-3 font-medium">Currently on <span className="text-blue-300">Free Plan</span></p>
-            <p className="text-sm text-slate-400 mb-6 leading-relaxed">Unlock unlimited scans, advanced reporting, and priority support with a paid plan</p>
+            <p className="text-slate-300 mb-3 font-medium">Currently on <span className="text-blue-300">Intelligence Tier</span></p>
+            <p className="text-sm text-slate-400 mb-6 leading-relaxed">Unlock contextual intelligence automation, advanced threat correlation, and enterprise support</p>
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
@@ -147,8 +147,8 @@ export default function Settings() {
             className="group bg-gradient-to-br from-slate-800 via-slate-900 to-slate-900 p-6 rounded-2xl border border-slate-700 hover:border-blue-500/50 transition-all duration-300 backdrop-blur-xl hover:shadow-2xl hover:shadow-blue-500/20"
           >
             <div className="flex items-center gap-3 mb-4">
-              <span className="text-3xl">🔄</span>
-              <h3 className="text-lg font-semibold text-white">Automated Scanning</h3>
+              <span className="text-3xl">⚡</span>
+              <h3 className="text-lg font-semibold text-white">Intelligence Automation</h3>
             </div>
             {isClient && (
               <>
@@ -159,11 +159,11 @@ export default function Settings() {
                     onChange={(e) => handleSettingChange("autoScan", e.target.checked)}
                     className="w-4 h-4 rounded"
                   />
-                  <span className="text-sm text-slate-300">Enable automatic scanning</span>
+                  <span className="text-sm text-slate-300">Enable automated threat assessment</span>
                 </label>
                 {settings.autoScan && (
                   <div>
-                    <label className="text-xs text-slate-400 mb-2 block">Scan every {settings.scanInterval} hours</label>
+                    <label className="text-xs text-slate-400 mb-2 block">Assess every {settings.scanInterval} hours</label>
                     <input
                       type="range"
                       min="1"
