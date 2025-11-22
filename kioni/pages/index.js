@@ -112,34 +112,34 @@ export default function Home() {
         >
           <motion.div
             whileHover={{ scale: 1.05, y: -5 }}
-            className="group bg-gradient-to-br from-slate-800 via-slate-900 to-slate-900 p-6 rounded-2xl border border-slate-700 hover:border-blue-500/50 transition-all duration-300 backdrop-blur-xl hover:shadow-2xl hover:shadow-blue-500/20"
+            className="group glass-effect-cyan bg-kioni-indigo-light border-kioni-cyan/50 p-6 rounded-2xl hover:neon-pulse transition-all duration-300"
           >
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-blue-300 font-semibold text-sm uppercase tracking-wide">System Intelligence</h3>
+              <h3 className="text-kioni-cyan font-semibold text-sm uppercase tracking-wide">System Intelligence</h3>
               <span className="text-2xl">🧠</span>
             </div>
             <p className="text-4xl font-bold text-white mb-2">98%</p>
-            <p className="text-slate-400 text-sm">Operational efficiency maintained</p>
+            <p className="text-slate-300 text-sm">Operational efficiency maintained</p>
           </motion.div>
 
           <motion.div
             whileHover={{ scale: 1.05, y: -5 }}
-            className="group bg-gradient-to-br from-slate-800 via-slate-900 to-slate-900 p-6 rounded-2xl border border-slate-700 hover:border-green-500/50 transition-all duration-300 backdrop-blur-xl hover:shadow-2xl hover:shadow-green-500/20"
+            className="group glass-effect bg-kioni-indigo-light border-kioni-green/50 p-6 rounded-2xl transition-all duration-300 hover:border-kioni-green hover:shadow-lg hover:shadow-kioni-green/20"
           >
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-green-300 font-semibold text-sm uppercase tracking-wide">Risk Posture</h3>
+              <h3 className="text-kioni-green font-semibold text-sm uppercase tracking-wide">Risk Posture</h3>
               <span className="text-2xl">🛡️</span>
             </div>
             <p className="text-4xl font-bold text-white mb-2">Protected</p>
-            <p className="text-slate-400 text-sm">All critical assets secured</p>
+            <p className="text-slate-300 text-sm">All critical assets secured</p>
           </motion.div>
 
           <motion.div
             whileHover={{ scale: 1.05, y: -5 }}
-            className="group bg-gradient-to-br from-slate-800 via-slate-900 to-slate-900 p-6 rounded-2xl border border-slate-700 hover:border-purple-500/50 transition-all duration-300 backdrop-blur-xl hover:shadow-2xl hover:shadow-purple-500/20"
+            className="group glass-effect-gold bg-kioni-indigo-light border-kioni-gold/50 p-6 rounded-2xl transition-all duration-300 hover:border-kioni-gold hover:shadow-lg hover:shadow-kioni-gold/20"
           >
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-purple-300 font-semibold text-sm uppercase tracking-wide">Latest Assessment</h3>
+              <h3 className="text-kioni-gold font-semibold text-sm uppercase tracking-wide">Latest Assessment</h3>
               <span className="text-2xl">🔍</span>
             </div>
             {latestScans.length > 0 ? (
@@ -147,12 +147,12 @@ export default function Home() {
                 <p className="text-4xl font-bold text-white mb-2">
                   {Math.floor((Date.now() - new Date(latestScans[0].timestamp).getTime()) / 60000)}m ago
                 </p>
-                <p className="text-slate-400 text-sm truncate">{latestScans[0].title}</p>
+                <p className="text-slate-300 text-sm truncate">{latestScans[0].title}</p>
               </>
             ) : (
               <>
                 <p className="text-4xl font-bold text-white mb-2">Ready</p>
-                <p className="text-slate-400 text-sm">Run your first assessment</p>
+                <p className="text-slate-300 text-sm">Run your first assessment</p>
               </>
             )}
           </motion.div>
@@ -171,10 +171,10 @@ export default function Home() {
           <p className="text-slate-400 text-base">Real-time context analysis and automated threat correlation</p>
         </motion.div>
         <motion.div variants={itemVariants} className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-          <div className="bg-gradient-to-br from-slate-800 via-slate-900 to-slate-900 backdrop-blur-xl p-6 rounded-2xl border border-slate-700 hover:border-blue-500/50 transition-all duration-300">
+          <div className="glass-effect-cyan bg-kioni-indigo-light border-kioni-cyan/50 p-6 rounded-2xl hover:border-kioni-cyan transition-all duration-300">
             <ScanChart scan={latestScans[0]} scanName={latestScans[0]?.title || "Website Risk Score"} />
           </div>
-          <div className="bg-gradient-to-br from-slate-800 via-slate-900 to-slate-900 backdrop-blur-xl p-6 rounded-2xl border border-slate-700 hover:border-blue-500/50 transition-all duration-300">
+          <div className="glass-effect-gold bg-kioni-indigo-light border-kioni-gold/50 p-6 rounded-2xl hover:border-kioni-gold transition-all duration-300">
             <ScanChart scan={latestScans[1]} scanName={latestScans[1]?.title || "Server Risk Score"} />
           </div>
         </motion.div>

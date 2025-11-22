@@ -132,7 +132,7 @@ export default function ScanPage() {
         {/* Input Section */}
         <motion.div
           variants={itemVariants}
-          className="mb-8 bg-gradient-to-br from-slate-800 via-slate-900 to-slate-900 p-6 rounded-2xl border border-slate-700 backdrop-blur-xl"
+          className="mb-8 glass-effect-cyan bg-kioni-indigo-light border-kioni-cyan/50 p-6 rounded-2xl"
         >
           <div className="mb-4">
             <label className="block text-sm font-semibold text-slate-200 mb-2 uppercase tracking-wide">
@@ -165,15 +165,15 @@ export default function ScanPage() {
             whileTap={{ scale: 0.98 }}
             onClick={handleScan}
             disabled={loading}
-            className="w-full px-6 py-3 bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-semibold rounded-lg hover:shadow-lg hover:shadow-blue-500/50 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300"
+            className="w-full px-6 py-3 bg-gradient-to-r from-kioni-cyan to-kioni-gold text-kioni-indigo font-semibold rounded-lg hover:shadow-lg hover:shadow-kioni-cyan/50 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300"
           >
             {loading ? (
               <span className="flex items-center justify-center gap-2">
-                <span className="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                Scanning...
+                <span className="inline-block w-4 h-4 border-2 border-kioni-indigo border-t-transparent rounded-full animate-spin" />
+                Assessing...
               </span>
             ) : (
-              "Start Scan"
+              "Start Assessment"
             )}
           </motion.button>
         </motion.div>
@@ -190,7 +190,7 @@ export default function ScanPage() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.1 }}
                   whileHover={{ scale: 1.02, y: -5 }}
-                  className="group bg-gradient-to-br from-slate-800 via-slate-900 to-slate-900 p-6 rounded-2xl border border-slate-700 hover:border-blue-500/50 backdrop-blur-xl hover:shadow-2xl hover:shadow-blue-500/20 transition-all duration-300"
+                  className="group glass-effect bg-kioni-indigo-light border-kioni-cyan/50 p-6 rounded-2xl hover:border-kioni-cyan transition-all duration-300"
                 >
                   <div className="flex justify-between items-start mb-4">
                     <h4 className="text-lg font-bold text-white break-all">{scan.title}</h4>

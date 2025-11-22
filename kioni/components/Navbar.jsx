@@ -15,7 +15,7 @@ export default function Navbar() {
     <motion.nav
       initial={{ opacity: 0, y: -10 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-gradient-to-r from-slate-900/80 via-slate-800/80 to-slate-900/80 backdrop-blur-xl border border-slate-700/50 p-4 flex justify-center gap-2 rounded-xl mb-6"
+      className="glass-effect bg-kioni-indigo-light border-kioni-cyan/30 p-4 flex justify-center gap-2 rounded-xl mb-6"
     >
       {navItems.map((item, idx) => {
         const isActive = router.pathname === item.href;
@@ -29,15 +29,15 @@ export default function Navbar() {
               href={item.href}
               className={`relative px-4 py-2 rounded-lg font-semibold transition-all duration-300 ${
                 isActive
-                  ? "text-blue-300 bg-blue-500/20 border border-blue-500/50"
-                  : "text-slate-300 hover:text-white hover:bg-slate-700/50"
+                  ? "text-kioni-cyan bg-kioni-cyan/20 border border-kioni-cyan/50 neon-pulse"
+                  : "text-slate-300 hover:text-kioni-cyan hover:bg-kioni-cyan/10"
               }`}
             >
               {item.label}
               {isActive && (
                 <motion.div
                   layoutId="underline"
-                  className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-blue-400 to-cyan-400"
+                  className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-kioni-cyan to-kioni-gold"
                 />
               )}
             </Link>

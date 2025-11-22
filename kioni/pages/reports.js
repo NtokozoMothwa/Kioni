@@ -54,7 +54,7 @@ export default function Reports() {
               key={idx}
               variants={itemVariants}
               whileHover={{ scale: 1.02, y: -3 }}
-              className="group bg-gradient-to-br from-slate-800 via-slate-900 to-slate-900 p-6 rounded-2xl border border-slate-700 hover:border-blue-500/50 transition-all duration-300 backdrop-blur-xl hover:shadow-2xl hover:shadow-blue-500/20 flex justify-between items-center"
+              className="group glass-effect bg-kioni-indigo-light border-kioni-cyan/50 p-6 rounded-2xl hover:border-kioni-cyan transition-all duration-300 flex justify-between items-center"
             >
               <div className="flex items-center gap-4">
                 <div className="p-3 bg-blue-500/20 rounded-xl">

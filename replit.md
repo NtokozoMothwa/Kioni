@@ -39,6 +39,26 @@ KIONI integrates **Google Analytics 4** via `next/script` for automatic page vie
 ### Security Architecture
 Secrets are managed via Replit Secrets for `API_KEY`, `ALLOWED_NETWORKS`, and `NEXT_PUBLIC_GA_ID`. Implemented security best practices include the Principle of Least Privilege, Defense in Depth, comprehensive audit trails, fail-secure mechanisms, input validation, and rate limiting.
 
+## Visual Identity System
+
+### Color Palette
+- **Primary**: Deep Indigo (#0E0E2C) + Solar Gold (#F3C623)
+- **Dashboard**: Indigo + Pulse Cyan (#00E5FF)
+- **UI**: White + Tech Slate (#3C3F53)
+- **Accents**: Aurora Green (#00C88F), Earth Terracotta (#C96F48)
+
+### Typography
+- **Headlines**: Space Grotesk Bold (premium, geometric, powerful)
+- **Body**: Inter Regular (clean, enterprise standard)
+- **Code/Logs**: JetBrains Mono (technical documentation)
+
+### Brand Animations
+- Neon Pulse (cyan glow on interactive elements)
+- Data Flow (liquid gradients)
+- Circular Transitions (smooth scale/rotation)
+- Gold Sweep (premium element highlights)
+- Glassmorphism effects with backdrop blur
+
 ## External Dependencies
 
 ### Frontend Dependencies (kioni/)
@@ -59,3 +79,15 @@ Secrets are managed via Replit Secrets for `API_KEY`, `ALLOWED_NETWORKS`, and `N
 -   **nmap** (network scanning tool)
 -   **Python 3.11**
 -   **Node.js 20**
+
+## Security Testing
+
+### Scanner Service Security Features (✅ Tested)
+1. **API Key Authentication** - X-API-KEY header required for /scan/quick endpoint
+2. **Rate Limiting** - 2 requests/minute, 10 requests/hour per IP
+3. **Network Whitelisting** - ALLOWED_NETWORKS secret restricts target scopes
+4. **Comprehensive Audit Logging** - scan_audit.log tracks all security events
+5. **Input Validation** - IP format validation, target existence checks
+6. **Network Isolation** - Service bound to 127.0.0.1:6000 (localhost only)
+
+See `scanner_service/SECURITY_TESTING.md` for detailed test results and API documentation.
