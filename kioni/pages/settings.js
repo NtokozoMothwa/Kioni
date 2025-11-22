@@ -1,7 +1,43 @@
 import DashboardLayout from "../components/DashboardLayout";
 import { motion } from "framer-motion";
+import { useState, useEffect } from "react";
+import { useToast } from "../context/ToastContext";
 
 export default function Settings() {
+  const [settings, setSettings] = useState({
+    notifications: true,
+    emailAlerts: false,
+    autoScan: false,
+    scanInterval: 24,
+  });
+  const [isClient, setIsClient] = useState(false);
+  const { addToast } = useToast();
+
+  useEffect(() => {
+    setIsClient(true);
+    // Load saved settings
+    if (typeof window !== "undefined") {
+      const saved = localStorage.getItem("appSettings");
+      if (saved) {
+        try {
+          setSettings(JSON.parse(saved));
+        } catch (e) {
+          console.error("Failed to load settings", e);
+        }
+      }
+    }
+  }, []);
+
+  const handleSettingChange = (key, value) => {
+    const updated = { ...settings, [key]: value };
+    setSettings(updated);
+    // Save to localStorage
+    if (typeof window !== "undefined") {
+      localStorage.setItem("appSettings", JSON.stringify(updated));
+    }
+    addToast("Setting saved", "success");
+  };
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -62,18 +98,36 @@ export default function Settings() {
               <span className="text-3xl">🔔</span>
               <h3 className="text-lg font-bold text-white">Notifications</h3>
             </div>
-            <p className="text-slate-300 mb-4">Receive alerts for security issues and system updates</p>
-            <p className="text-sm text-slate-400 mb-6">Stay informed about your security status</p>
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="w-full btn-secondary"
-            >
-              Manage Notifications
-            </motion.button>
+            {isClient && (
+              <>
+                <div className="space-y-3 mb-6">
+                  <label className="flex items-center gap-3 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={settings.notifications}
+                      onChange={(e) => handleSettingChange("notifications", e.target.checked)}
+                      className="w-4 h-4 rounded"
+                    />
+                    <span className="text-sm text-slate-300">App Notifications</span>
+                  </label>
+                  <label className="flex items-center gap-3 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={settings.emailAlerts}
+                      onChange={(e) => handleSettingChange("emailAlerts", e.target.checked)}
+                      className="w-4 h-4 rounded"
+                    />
+                    <span className="text-sm text-slate-300">Email Alerts</span>
+                  </label>
+                </div>
+                <p className="text-sm text-slate-400">
+                  {settings.notifications && settings.emailAlerts ? "All notifications enabled" : "Some notifications disabled"}
+                </p>
+              </>
+            )}
           </motion.div>
 
-          {/* Security Card */}
+          {/* Auto Scan Card */}
           <motion.div
             variants={itemVariants}
             whileHover={{ scale: 1.02 }}
@@ -81,17 +135,35 @@ export default function Settings() {
           >
             <div className="flex items-center gap-3 mb-4">
               <span className="text-3xl">🔐</span>
-              <h3 className="text-lg font-bold text-white">Security</h3>
+              <h3 className="text-lg font-bold text-white">Auto Scan</h3>
             </div>
-            <p className="text-slate-300 mb-4">Manage authentication and security settings</p>
-            <p className="text-sm text-slate-400 mb-6">2FA, passwords, and API keys</p>
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="w-full btn-secondary"
-            >
-              Security Settings
-            </motion.button>
+            {isClient && (
+              <>
+                <label className="flex items-center gap-3 cursor-pointer mb-4">
+                  <input
+                    type="checkbox"
+                    checked={settings.autoScan}
+                    onChange={(e) => handleSettingChange("autoScan", e.target.checked)}
+                    className="w-4 h-4 rounded"
+                  />
+                  <span className="text-sm text-slate-300">Enable automatic scanning</span>
+                </label>
+                {settings.autoScan && (
+                  <div>
+                    <label className="text-xs text-slate-400 mb-2 block">Scan every {settings.scanInterval} hours</label>
+                    <input
+                      type="range"
+                      min="1"
+                      max="168"
+                      step="1"
+                      value={settings.scanInterval}
+                      onChange={(e) => handleSettingChange("scanInterval", parseInt(e.target.value))}
+                      className="w-full"
+                    />
+                  </div>
+                )}
+              </>
+            )}
           </motion.div>
 
           {/* API Keys Card */}

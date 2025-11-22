@@ -7,9 +7,11 @@ import VerificationIndicator from "../components/VerificationIndicator";
 import ActivityLog from "../components/ActivityLog";
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
+import { useToast } from "../context/ToastContext";
 
 export default function Home() {
   const [latestScans, setLatestScans] = useState([]);
+  const { addToast } = useToast();
 
   useEffect(() => {
     // Fetch latest scans from localStorage
@@ -113,8 +115,19 @@ export default function Home() {
               <h3 className="text-purple-300 font-semibold">Last Scan</h3>
               <span className="text-2xl">📊</span>
             </div>
-            <p className="text-4xl font-bold text-white mb-1">2h ago</p>
-            <p className="text-purple-200 text-sm">Scan completed successfully</p>
+            {latestScans.length > 0 ? (
+              <>
+                <p className="text-4xl font-bold text-white mb-1">
+                  {Math.floor((Date.now() - new Date(latestScans[0].timestamp).getTime()) / 60000)}m ago
+                </p>
+                <p className="text-purple-200 text-sm truncate">{latestScans[0].title}</p>
+              </>
+            ) : (
+              <>
+                <p className="text-4xl font-bold text-white mb-1">Never</p>
+                <p className="text-purple-200 text-sm">Run your first scan</p>
+              </>
+            )}
           </motion.div>
         </motion.div>
       </motion.div>

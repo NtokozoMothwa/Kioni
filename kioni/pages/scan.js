@@ -1,21 +1,34 @@
 import DashboardLayout from "../components/DashboardLayout";
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { useToast } from "../context/ToastContext";
+import { copyToClipboard, formatScanData } from "../utils/clipboard";
 
 export default function ScanPage() {
   const [target, setTarget] = useState("");
   const [scans, setScans] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const { addToast } = useToast();
 
   const handleScan = async () => {
-    if (!target) {
+    if (!target.trim()) {
       setError("Please enter a target IP or domain");
+      addToast("Target field cannot be empty", "error");
+      return;
+    }
+
+    // Basic validation
+    const urlPattern = /^([a-zA-Z0-9-]+\.)*[a-zA-Z0-9-]+\.[a-zA-Z]{2,}$|^(\d{1,3}\.){3}\d{1,3}$/;
+    if (!urlPattern.test(target.trim())) {
+      setError("Invalid IP address or domain format");
+      addToast("Invalid IP address or domain", "error");
       return;
     }
 
     setLoading(true);
     setError("");
+    addToast("Starting security scan...", "info");
 
     try {
       const response = await fetch("/api/scan", {
@@ -47,11 +60,24 @@ export default function ScanPage() {
       }
 
       setTarget("");
+      addToast(`✅ Scan completed for ${target}`, "success");
     } catch (err) {
-      setError(err.message || "An error occurred during the scan");
+      const errorMsg = err.message || "An error occurred during the scan";
+      setError(errorMsg);
+      addToast(errorMsg, "error");
       console.error("Scan error:", err);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleCopyScan = async (scan) => {
+    const text = formatScanData(scan);
+    const copied = await copyToClipboard(text);
+    if (copied) {
+      addToast("Scan data copied to clipboard", "success");
+    } else {
+      addToast("Failed to copy scan data", "error");
     }
   };
 
@@ -188,6 +214,15 @@ export default function ScanPage() {
                     <div className="text-xs text-slate-400 pt-2 border-t border-slate-700">
                       {new Date(scan.timestamp).toLocaleString()}
                     </div>
+
+                    <motion.button
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
+                      onClick={() => handleCopyScan(scan)}
+                      className="w-full mt-3 px-3 py-2 bg-slate-700 hover:bg-slate-600 text-slate-300 text-xs font-semibold rounded-lg transition-all"
+                    >
+                      📋 Copy Results
+                    </motion.button>
                   </div>
                 </motion.div>
               ))}
