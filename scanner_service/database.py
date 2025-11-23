@@ -17,6 +17,7 @@ def init_db():
             email TEXT NOT NULL UNIQUE,
             username TEXT NOT NULL UNIQUE,
             password_hash TEXT NOT NULL,
+            is_admin BOOLEAN DEFAULT 0,
             created_at TEXT NOT NULL,
             updated_at TEXT NOT NULL
         )
@@ -54,7 +55,7 @@ def init_db():
     conn.close()
 
 # User Functions
-def create_user(email, username, password):
+def create_user(email, username, password, is_admin=False):
     """Create a new user"""
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
@@ -64,9 +65,9 @@ def create_user(email, username, password):
     
     try:
         cursor.execute("""
-            INSERT INTO users (email, username, password_hash, created_at, updated_at)
-            VALUES (?, ?, ?, ?, ?)
-        """, (email, username, password_hash, now, now))
+            INSERT INTO users (email, username, password_hash, is_admin, created_at, updated_at)
+            VALUES (?, ?, ?, ?, ?, ?)
+        """, (email, username, password_hash, 1 if is_admin else 0, now, now))
         
         conn.commit()
         user_id = cursor.lastrowid
@@ -107,7 +108,7 @@ def get_user_by_id(user_id):
     conn.row_factory = sqlite3.Row
     cursor = conn.cursor()
     
-    cursor.execute("SELECT id, email, username, created_at FROM users WHERE id = ?", (user_id,))
+    cursor.execute("SELECT id, email, username, is_admin, created_at FROM users WHERE id = ?", (user_id,))
     user = cursor.fetchone()
     conn.close()
     
