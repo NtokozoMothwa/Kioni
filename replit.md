@@ -107,19 +107,55 @@ KIONI now uses **SQLite** for persistent scan data storage. The database layer r
 - ✅ **Audit Logging**: All database operations logged to `scan_audit.log`
 - ✅ **Fallback Mechanism**: Falls back to localStorage if database unavailable
 
-## Current Limitations & Known Issues
+## Authentication System (NEW)
 
-### Data Persistence
-- **Real Database**: ✅ Implemented SQLite for persistent scan storage
-- **User Authentication**: No user accounts or authentication system implemented yet
+### User Authentication Infrastructure
+KIONI now includes a complete JWT-based authentication system:
+
+**Backend (Flask)**:
+- `POST /auth/register`: Create new user accounts with email/username/password
+- `POST /auth/login`: Authenticate users with email/password
+- `POST /auth/verify`: Verify JWT tokens for session persistence
+- Password hashing with werkzeug security
+- JWT token generation and validation (24-hour expiry)
+- User table with email/username uniqueness constraints
+- Audit logging for registration and login events
+
+**Frontend (Next.js)**:
+- `AuthContext.jsx`: Global authentication state management using React Context
+- Login page (`/auth/login`): Email/password authentication form
+- Register page (`/auth/register`): Account creation with validation
+- ProtectedRoute component: Wraps components requiring authentication
+- AuthProvider: Wraps entire app for global auth state
+- Token storage in secure HTTP-only cookies
+- Auto token verification on app load
+
+**Authentication Flow**:
+1. User registers or logs in via frontend
+2. Frontend calls `/api/auth/register` or `/api/auth/login` proxy
+3. Next.js API route forwards to Flask backend
+4. Flask generates JWT token after password verification
+5. Frontend stores token in cookie, sets user context
+6. All API requests include `Authorization: Bearer <token>` header
+7. Protected routes check authentication before rendering
+
+**User-Specific Data**:
+- All scans now associated with authenticated user via `user_id` foreign key
+- Users only see their own scans via `get_all_scans(user_id=...)`
+- Scan creation requires authentication and user context
+
+### Current Limitations & Known Issues
+- **Cross-service communication**: Next.js API proxy to Flask backend needs environment-specific domain configuration for production
 - **Advanced Querying**: Database supports basic CRUD but no complex filtering/search yet
-- **Data Export**: Reports can be downloaded as CSV/PDF with persistent backend data
+- **Data Export**: Reports can be downloaded as CSV/PDF (not yet implemented)
+- **Session management**: Tokens valid 24 hours, no refresh token system yet
 
 ### Missing Features (Roadmap)
 - Real PostgreSQL/MongoDB database integration
-- User authentication and authorization
 - Email notifications for scan alerts
 - Slack/webhook integrations for incident response
 - Advanced filtering and search across historical scans
 - Real-time alert dashboard
 - Audit trail for user actions
+- OAuth integration (Google, GitHub, etc.)
+- 2FA/MFA support
