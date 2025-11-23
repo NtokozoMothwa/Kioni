@@ -2,15 +2,18 @@
 import os
 import logging
 import ipaddress
-from datetime import datetime
+from datetime import datetime, timedelta
 from functools import wraps
 from flask import Flask, request, jsonify
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 import nmap
+import jwt
 from database import (
-    get_all_scans, get_scan, create_scan, update_scan, delete_scan, add_scan_result
+    get_all_scans, get_scan, create_scan, update_scan, delete_scan, add_scan_result,
+    create_user, get_user_by_email, get_user_by_id, verify_password
 )
+from auth import generate_token, verify_token, require_auth  # noqa: F401
 
 # Configure logging
 logging.basicConfig(
@@ -43,6 +46,7 @@ limiter = Limiter(
 
 # Security Configuration
 API_KEY = os.environ.get('API_KEY')
+JWT_SECRET = os.environ.get('JWT_SECRET', 'kioni-dev-secret-key')
 ALLOWED_NETWORKS_STR = os.environ.get('ALLOWED_NETWORKS', '')
 
 # Parse allowed networks
@@ -189,14 +193,91 @@ def quick_scan():
         return jsonify({"error": "Internal server error"}), 500
 
 
+# Authentication Endpoints
+
+@app.route('/auth/register', methods=['POST'])
+def register():
+    """Register a new user"""
+    try:
+        data = request.get_json()
+        email = data.get('email')
+        username = data.get('username')
+        password = data.get('password')
+        
+        if not email or not username or not password:
+            return jsonify({'error': 'Missing required fields'}), 400
+        
+        # Check if user already exists
+        if get_user_by_email(email):
+            return jsonify({'error': 'Email already registered'}), 409
+        
+        user = create_user(email, username, password)
+        if not user:
+            return jsonify({'error': 'Registration failed'}), 500
+        
+        token = generate_token(user['id'])
+        audit_logger.info(f"USER_REGISTERED: {username} ({email})")
+        
+        return jsonify({
+            'token': token,
+            'user': user
+        }), 201
+    except Exception as e:
+        logger.error(f"Registration error: {str(e)}")
+        return jsonify({'error': 'Registration failed'}), 500
+
+@app.route('/auth/login', methods=['POST'])
+def login():
+    """Login user"""
+    try:
+        data = request.get_json()
+        email = data.get('email')
+        password = data.get('password')
+        
+        if not email or not password:
+            return jsonify({'error': 'Missing email or password'}), 400
+        
+        user = verify_password(email, password)
+        if not user:
+            audit_logger.warning(f"LOGIN_FAILED: {email}")
+            return jsonify({'error': 'Invalid credentials'}), 401
+        
+        token = generate_token(user['id'])
+        audit_logger.info(f"USER_LOGIN: {user['username']}")
+        
+        return jsonify({
+            'token': token,
+            'user': user
+        }), 200
+    except Exception as e:
+        logger.error(f"Login error: {str(e)}")
+        return jsonify({'error': 'Login failed'}), 500
+
+@app.route('/auth/verify', methods=['POST'])
+@require_auth
+def verify():
+    """Verify token"""
+    try:
+        user = get_user_by_id(request.user_id)
+        if not user:
+            return jsonify({'error': 'User not found'}), 404
+        
+        return jsonify({
+            'token': request.headers.get('Authorization').replace('Bearer ', ''),
+            'user': user
+        }), 200
+    except Exception as e:
+        logger.error(f"Token verify error: {str(e)}")
+        return jsonify({'error': 'Verification failed'}), 500
+
 # Database API Endpoints
 
 @app.route('/api/scans', methods=['GET'])
-@require_api_key
+@require_auth
 def get_scans_api():
-    """Retrieve all scans from database"""
+    """Retrieve all scans for authenticated user"""
     try:
-        scans = get_all_scans()
+        scans = get_all_scans(user_id=request.user_id)
         return jsonify(scans), 200
     except Exception as e:
         logger.error(f"Error retrieving scans: {str(e)}")
@@ -204,9 +285,9 @@ def get_scans_api():
 
 
 @app.route('/api/scans', methods=['POST'])
-@require_api_key
+@require_auth
 def create_scan_api():
-    """Create a new scan record"""
+    """Create a new scan record for authenticated user"""
     try:
         data = request.get_json()
         title = data.get('title')
@@ -219,7 +300,7 @@ def create_scan_api():
         if not title or not target:
             return jsonify({"error": "Missing required fields: title, target"}), 400
         
-        scan = create_scan(title, target, risk_score, status, open_ports, vulnerabilities)
+        scan = create_scan(request.user_id, title, target, risk_score, status, open_ports, vulnerabilities)
         
         if not scan:
             return jsonify({"error": "Scan with this title already exists"}), 409

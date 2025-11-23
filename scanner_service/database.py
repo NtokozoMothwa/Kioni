@@ -2,18 +2,31 @@ import sqlite3
 import os
 from datetime import datetime
 import json
+from werkzeug.security import generate_password_hash, check_password_hash
 
 DB_PATH = os.path.join(os.path.dirname(__file__), "kioni_scans.db")
 
 def init_db():
-    """Initialize database with scans table"""
+    """Initialize database with scans and users tables"""
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
     
     cursor.execute("""
+        CREATE TABLE IF NOT EXISTS users (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            email TEXT NOT NULL UNIQUE,
+            username TEXT NOT NULL UNIQUE,
+            password_hash TEXT NOT NULL,
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL
+        )
+    """)
+    
+    cursor.execute("""
         CREATE TABLE IF NOT EXISTS scans (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            title TEXT NOT NULL UNIQUE,
+            user_id INTEGER NOT NULL,
+            title TEXT NOT NULL,
             target TEXT NOT NULL,
             risk_score INTEGER NOT NULL,
             status TEXT NOT NULL,
@@ -21,7 +34,8 @@ def init_db():
             vulnerabilities TEXT,
             timestamp TEXT NOT NULL,
             created_at TEXT NOT NULL,
-            updated_at TEXT NOT NULL
+            updated_at TEXT NOT NULL,
+            FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
         )
     """)
     
@@ -39,13 +53,84 @@ def init_db():
     conn.commit()
     conn.close()
 
-def get_all_scans():
-    """Retrieve all scans"""
+# User Functions
+def create_user(email, username, password):
+    """Create a new user"""
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    
+    now = datetime.now().isoformat()
+    password_hash = generate_password_hash(password)
+    
+    try:
+        cursor.execute("""
+            INSERT INTO users (email, username, password_hash, created_at, updated_at)
+            VALUES (?, ?, ?, ?, ?)
+        """, (email, username, password_hash, now, now))
+        
+        conn.commit()
+        user_id = cursor.lastrowid
+        conn.close()
+        
+        return get_user_by_id(user_id)
+    except sqlite3.IntegrityError:
+        conn.close()
+        return None
+
+def get_user_by_email(email):
+    """Get user by email"""
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
     cursor = conn.cursor()
     
-    cursor.execute("SELECT * FROM scans ORDER BY created_at DESC")
+    cursor.execute("SELECT * FROM users WHERE email = ?", (email,))
+    user = cursor.fetchone()
+    conn.close()
+    
+    return dict(user) if user else None
+
+def get_user_by_username(username):
+    """Get user by username"""
+    conn = sqlite3.connect(DB_PATH)
+    conn.row_factory = sqlite3.Row
+    cursor = conn.cursor()
+    
+    cursor.execute("SELECT * FROM users WHERE username = ?", (username,))
+    user = cursor.fetchone()
+    conn.close()
+    
+    return dict(user) if user else None
+
+def get_user_by_id(user_id):
+    """Get user by ID"""
+    conn = sqlite3.connect(DB_PATH)
+    conn.row_factory = sqlite3.Row
+    cursor = conn.cursor()
+    
+    cursor.execute("SELECT id, email, username, created_at FROM users WHERE id = ?", (user_id,))
+    user = cursor.fetchone()
+    conn.close()
+    
+    return dict(user) if user else None
+
+def verify_password(email, password):
+    """Verify user password"""
+    user = get_user_by_email(email)
+    if user and check_password_hash(user['password_hash'], password):
+        return user
+    return None
+
+def get_all_scans(user_id=None):
+    """Retrieve all scans, optionally filtered by user"""
+    conn = sqlite3.connect(DB_PATH)
+    conn.row_factory = sqlite3.Row
+    cursor = conn.cursor()
+    
+    if user_id:
+        cursor.execute("SELECT * FROM scans WHERE user_id = ? ORDER BY created_at DESC", (user_id,))
+    else:
+        cursor.execute("SELECT * FROM scans ORDER BY created_at DESC")
+    
     scans = [dict(row) for row in cursor.fetchall()]
     
     conn.close()
@@ -70,7 +155,7 @@ def get_scan(scan_id):
     conn.close()
     return scan
 
-def create_scan(title, target, risk_score, status, open_ports=0, vulnerabilities=None):
+def create_scan(user_id, title, target, risk_score, status, open_ports=0, vulnerabilities=None):
     """Create a new scan record"""
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
@@ -79,9 +164,9 @@ def create_scan(title, target, risk_score, status, open_ports=0, vulnerabilities
     
     try:
         cursor.execute("""
-            INSERT INTO scans (title, target, risk_score, status, open_ports, vulnerabilities, timestamp, created_at, updated_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-        """, (title, target, risk_score, status, open_ports, json.dumps(vulnerabilities or []), now, now, now))
+            INSERT INTO scans (user_id, title, target, risk_score, status, open_ports, vulnerabilities, timestamp, created_at, updated_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """, (user_id, title, target, risk_score, status, open_ports, json.dumps(vulnerabilities or []), now, now, now))
         
         conn.commit()
         scan_id = cursor.lastrowid
