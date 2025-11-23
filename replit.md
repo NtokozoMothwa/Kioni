@@ -91,3 +91,20 @@ Secrets are managed via Replit Secrets for `API_KEY`, `ALLOWED_NETWORKS`, and `N
 6. **Network Isolation** - Service bound to 127.0.0.1:6000 (localhost only)
 
 See `scanner_service/SECURITY_TESTING.md` for detailed test results and API documentation.
+
+## Current Limitations & Known Issues
+
+### Data Persistence
+- **Real Database**: All data is mock/localStorage only - no persistence across sessions
+- **User Authentication**: No user accounts or authentication system implemented yet
+- **Scan History**: Scan results are stored only in browser localStorage and lost when cache is cleared
+- **Data Export**: Reports can be downloaded as CSV/PDF but stored data cannot be queried or filtered from a persistent backend
+
+### Missing Features (Roadmap)
+- Real PostgreSQL/MongoDB database integration
+- User authentication and authorization
+- Email notifications for scan alerts
+- Slack/webhook integrations for incident response
+- Advanced filtering and search across historical scans
+- Real-time alert dashboard
+- Audit trail for user actions
