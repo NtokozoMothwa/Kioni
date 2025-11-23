@@ -42,3 +42,28 @@ def require_auth(f):
         return f(*args, **kwargs)
     
     return decorated_function
+
+def require_admin(f):
+    """Decorator to require admin role"""
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        from database import get_user_by_id
+        
+        token = request.headers.get('Authorization', '').replace('Bearer ', '')
+        
+        if not token:
+            return jsonify({'error': 'Missing token'}), 401
+        
+        payload = verify_token(token)
+        if not payload:
+            return jsonify({'error': 'Invalid token'}), 401
+        
+        user = get_user_by_id(payload.get('user_id'))
+        if not user or not user.get('is_admin'):
+            return jsonify({'error': 'Admin access required'}), 403
+        
+        request.user_id = payload.get('user_id')
+        request.user = user
+        return f(*args, **kwargs)
+    
+    return decorated_function

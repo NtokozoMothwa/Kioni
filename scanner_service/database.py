@@ -121,6 +121,54 @@ def verify_password(email, password):
         return user
     return None
 
+# Admin Functions
+def get_all_users():
+    """Get all users (admin only)"""
+    conn = sqlite3.connect(DB_PATH)
+    conn.row_factory = sqlite3.Row
+    cursor = conn.cursor()
+    
+    cursor.execute("SELECT id, email, username, is_admin, created_at FROM users ORDER BY created_at DESC")
+    users = [dict(row) for row in cursor.fetchall()]
+    
+    conn.close()
+    return users
+
+def update_user(user_id, **kwargs):
+    """Update user record"""
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    
+    allowed_fields = ['is_admin']
+    fields = {k: v for k, v in kwargs.items() if k in allowed_fields}
+    
+    if not fields:
+        conn.close()
+        return get_user_by_id(user_id)
+    
+    fields['updated_at'] = datetime.now().isoformat()
+    
+    set_clause = ", ".join([f"{k} = ?" for k in fields.keys()])
+    values = list(fields.values()) + [user_id]
+    
+    cursor.execute(f"UPDATE users SET {set_clause} WHERE id = ?", values)
+    conn.commit()
+    conn.close()
+    
+    return get_user_by_id(user_id)
+
+def delete_user(user_id):
+    """Delete user and their scans"""
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    
+    cursor.execute("DELETE FROM scans WHERE user_id = ?", (user_id,))
+    cursor.execute("DELETE FROM users WHERE id = ?", (user_id,))
+    conn.commit()
+    conn.close()
+    
+    return True
+
 def get_all_scans(user_id=None):
     """Retrieve all scans, optionally filtered by user"""
     conn = sqlite3.connect(DB_PATH)

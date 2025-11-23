@@ -11,9 +11,10 @@ import nmap
 import jwt
 from database import (
     get_all_scans, get_scan, create_scan, update_scan, delete_scan, add_scan_result,
-    create_user, get_user_by_email, get_user_by_id, verify_password
+    create_user, get_user_by_email, get_user_by_id, verify_password,
+    get_all_users, update_user, delete_user
 )
-from auth import generate_token, verify_token, require_auth  # noqa: F401
+from auth import generate_token, verify_token, require_auth, require_admin  # noqa: F401
 
 # Configure logging
 logging.basicConfig(
@@ -375,6 +376,71 @@ def add_scan_result_api(scan_id):
         logger.error(f"Error adding scan result: {str(e)}")
         return jsonify({"error": "Failed to add scan result"}), 500
 
+
+# Admin Endpoints
+
+@app.route('/admin/users', methods=['GET'])
+@require_admin
+def get_users_admin():
+    """Get all users (admin only)"""
+    try:
+        users = get_all_users()
+        audit_logger.info(f"ADMIN_ACTION: User list accessed by admin {request.user_id}")
+        return jsonify(users), 200
+    except Exception as e:
+        logger.error(f"Error retrieving users: {str(e)}")
+        return jsonify({"error": "Failed to retrieve users"}), 500
+
+@app.route('/admin/users/<int:user_id>', methods=['PUT'])
+@require_admin
+def update_user_admin(user_id):
+    """Update user (admin only)"""
+    try:
+        data = request.get_json()
+        is_admin = data.get('is_admin')
+        
+        if is_admin is not None:
+            user = update_user(user_id, is_admin=is_admin)
+            audit_logger.info(f"ADMIN_ACTION: User {user_id} admin status changed by admin {request.user_id}")
+            return jsonify(user), 200
+        
+        return jsonify({"error": "Invalid update"}), 400
+    except Exception as e:
+        logger.error(f"Error updating user: {str(e)}")
+        return jsonify({"error": "Failed to update user"}), 500
+
+@app.route('/admin/users/<int:user_id>', methods=['DELETE'])
+@require_admin
+def delete_user_admin(user_id):
+    """Delete user (admin only)"""
+    try:
+        if user_id == request.user_id:
+            return jsonify({"error": "Cannot delete your own account"}), 400
+        
+        delete_user(user_id)
+        audit_logger.info(f"ADMIN_ACTION: User {user_id} deleted by admin {request.user_id}")
+        return jsonify({"success": True}), 200
+    except Exception as e:
+        logger.error(f"Error deleting user: {str(e)}")
+        return jsonify({"error": "Failed to delete user"}), 500
+
+@app.route('/admin/audit-logs', methods=['GET'])
+@require_admin
+def get_audit_logs_admin():
+    """Get audit logs (admin only)"""
+    try:
+        with open('scanner_service/scan_audit.log', 'r') as f:
+            logs = f.readlines()
+        
+        limit = request.args.get('limit', 100, type=int)
+        logs = logs[-limit:]
+        
+        return jsonify({"logs": logs}), 200
+    except FileNotFoundError:
+        return jsonify({"logs": []}), 200
+    except Exception as e:
+        logger.error(f"Error retrieving audit logs: {str(e)}")
+        return jsonify({"error": "Failed to retrieve audit logs"}), 500
 
 @app.errorhandler(429)
 def ratelimit_handler(e):
