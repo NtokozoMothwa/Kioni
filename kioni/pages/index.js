@@ -15,17 +15,33 @@ export default function Home() {
   const { addToast } = useToast();
 
   useEffect(() => {
-    // Fetch latest scans from localStorage
-    if (typeof window !== "undefined") {
-      const stored = localStorage.getItem("latestScans");
-      if (stored) {
-        try {
-          setLatestScans(JSON.parse(stored));
-        } catch (e) {
-          console.error("Failed to parse scans from localStorage", e);
+    // Fetch latest scans from database
+    const fetchScans = async () => {
+      try {
+        const response = await fetch("/api/scans");
+        if (response.ok) {
+          const data = await response.json();
+          setLatestScans(data.slice(0, 10)); // Show latest 10
+        } else {
+          throw new Error("Failed to fetch from database");
+        }
+      } catch (err) {
+        console.warn("Failed to fetch from database, using localStorage:", err);
+        // Fallback to localStorage
+        if (typeof window !== "undefined") {
+          const stored = localStorage.getItem("latestScans");
+          if (stored) {
+            try {
+              setLatestScans(JSON.parse(stored));
+            } catch (e) {
+              console.error("Failed to parse scans from localStorage", e);
+            }
+          }
         }
       }
-    }
+    };
+
+    fetchScans();
   }, []);
 
   // Generate dynamic AI suggestions based on scan risk scores

@@ -33,6 +33,7 @@ export default async function handler(req, res) {
       target,
       riskScore: scanData.risk_score,
       openPorts: scanData.open_ports,
+      details: scanData.details || [],
       timestamp: new Date().toISOString(),
     });
   } catch (error) {

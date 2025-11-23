@@ -15,17 +15,39 @@ export default function Reports() {
   const { addToast } = useToast();
 
   useEffect(() => {
-    // Fetch scans from localStorage
-    if (typeof window !== "undefined") {
-      const stored = localStorage.getItem("latestScans");
-      if (stored) {
-        try {
-          setScans(JSON.parse(stored));
-        } catch (e) {
-          console.error("Failed to parse scans", e);
+    // Fetch scans from database
+    const fetchScans = async () => {
+      try {
+        const response = await fetch("/api/scans");
+        if (response.ok) {
+          const data = await response.json();
+          setScans(data);
+        } else {
+          // Fallback to localStorage
+          if (typeof window !== "undefined") {
+            const stored = localStorage.getItem("latestScans");
+            if (stored) {
+              setScans(JSON.parse(stored));
+            }
+          }
+        }
+      } catch (err) {
+        console.warn("Failed to fetch from database, using localStorage:", err);
+        // Fallback to localStorage
+        if (typeof window !== "undefined") {
+          const stored = localStorage.getItem("latestScans");
+          if (stored) {
+            try {
+              setScans(JSON.parse(stored));
+            } catch (e) {
+              console.error("Failed to parse scans", e);
+            }
+          }
         }
       }
-    }
+    };
+
+    fetchScans();
   }, []);
 
   const handleDownloadReport = (scan) => {

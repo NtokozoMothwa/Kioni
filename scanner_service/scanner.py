@@ -8,6 +8,9 @@ from flask import Flask, request, jsonify
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 import nmap
+from database import (
+    get_all_scans, get_scan, create_scan, update_scan, delete_scan, add_scan_result
+)
 
 # Configure logging
 logging.basicConfig(
@@ -184,6 +187,112 @@ def quick_scan():
         logger.error(f"Unexpected error in quick_scan: {str(e)}")
         audit_logger.error(f"CRITICAL_ERROR: {str(e)}")
         return jsonify({"error": "Internal server error"}), 500
+
+
+# Database API Endpoints
+
+@app.route('/api/scans', methods=['GET'])
+@require_api_key
+def get_scans_api():
+    """Retrieve all scans from database"""
+    try:
+        scans = get_all_scans()
+        return jsonify(scans), 200
+    except Exception as e:
+        logger.error(f"Error retrieving scans: {str(e)}")
+        return jsonify({"error": "Failed to retrieve scans"}), 500
+
+
+@app.route('/api/scans', methods=['POST'])
+@require_api_key
+def create_scan_api():
+    """Create a new scan record"""
+    try:
+        data = request.get_json()
+        title = data.get('title')
+        target = data.get('target')
+        risk_score = data.get('risk_score', 0)
+        status = data.get('status', 'Complete')
+        open_ports = data.get('open_ports', 0)
+        vulnerabilities = data.get('vulnerabilities')
+        
+        if not title or not target:
+            return jsonify({"error": "Missing required fields: title, target"}), 400
+        
+        scan = create_scan(title, target, risk_score, status, open_ports, vulnerabilities)
+        
+        if not scan:
+            return jsonify({"error": "Scan with this title already exists"}), 409
+        
+        audit_logger.info(f"SCAN_CREATED: {title} - Risk Score: {risk_score}")
+        return jsonify(scan), 201
+    except Exception as e:
+        logger.error(f"Error creating scan: {str(e)}")
+        return jsonify({"error": "Failed to create scan"}), 500
+
+
+@app.route('/api/scans/<int:scan_id>', methods=['GET'])
+@require_api_key
+def get_scan_api(scan_id):
+    """Retrieve a single scan"""
+    try:
+        scan = get_scan(scan_id)
+        
+        if not scan:
+            return jsonify({"error": "Scan not found"}), 404
+        
+        return jsonify(scan), 200
+    except Exception as e:
+        logger.error(f"Error retrieving scan {scan_id}: {str(e)}")
+        return jsonify({"error": "Failed to retrieve scan"}), 500
+
+
+@app.route('/api/scans/<int:scan_id>', methods=['PUT'])
+@require_api_key
+def update_scan_api(scan_id):
+    """Update a scan"""
+    try:
+        data = request.get_json()
+        scan = update_scan(scan_id, **data)
+        
+        if not scan:
+            return jsonify({"error": "Scan not found"}), 404
+        
+        audit_logger.info(f"SCAN_UPDATED: ID {scan_id}")
+        return jsonify(scan), 200
+    except Exception as e:
+        logger.error(f"Error updating scan {scan_id}: {str(e)}")
+        return jsonify({"error": "Failed to update scan"}), 500
+
+
+@app.route('/api/scans/<int:scan_id>', methods=['DELETE'])
+@require_api_key
+def delete_scan_api(scan_id):
+    """Delete a scan"""
+    try:
+        delete_scan(scan_id)
+        audit_logger.info(f"SCAN_DELETED: ID {scan_id}")
+        return "", 204
+    except Exception as e:
+        logger.error(f"Error deleting scan {scan_id}: {str(e)}")
+        return jsonify({"error": "Failed to delete scan"}), 500
+
+
+@app.route('/api/scans/<int:scan_id>/results', methods=['POST'])
+@require_api_key
+def add_scan_result_api(scan_id):
+    """Add a scan result (port/service)"""
+    try:
+        data = request.get_json()
+        port = data.get('port')
+        service = data.get('service')
+        state = data.get('state')
+        
+        add_scan_result(scan_id, port, service, state)
+        return "", 201
+    except Exception as e:
+        logger.error(f"Error adding scan result: {str(e)}")
+        return jsonify({"error": "Failed to add scan result"}), 500
 
 
 @app.errorhandler(429)

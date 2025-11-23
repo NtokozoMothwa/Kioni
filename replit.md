@@ -92,13 +92,28 @@ Secrets are managed via Replit Secrets for `API_KEY`, `ALLOWED_NETWORKS`, and `N
 
 See `scanner_service/SECURITY_TESTING.md` for detailed test results and API documentation.
 
+## Database Architecture
+
+### SQLite Database Integration
+KIONI now uses **SQLite** for persistent scan data storage. The database layer resides in `scanner_service/database.py` with full CRUD operations:
+- **Scans Table**: Stores all security assessments (id, title, target, risk_score, status, open_ports, vulnerabilities, timestamps)
+- **Scan Results Table**: Stores detailed port/service information per scan
+- **API Bridge**: Next.js routes (`/api/scans/*`) proxy requests to Flask backend database APIs
+- **Dual-Mode Operations**: Primary database with localStorage fallback for resilience
+
+### Persistent Data Features
+- ✅ **Real Data Persistence**: All scan results saved to SQLite database
+- ✅ **Database API Endpoints**: Full REST API for CRUD operations (GET, POST, PUT, DELETE)
+- ✅ **Audit Logging**: All database operations logged to `scan_audit.log`
+- ✅ **Fallback Mechanism**: Falls back to localStorage if database unavailable
+
 ## Current Limitations & Known Issues
 
 ### Data Persistence
-- **Real Database**: All data is mock/localStorage only - no persistence across sessions
+- **Real Database**: ✅ Implemented SQLite for persistent scan storage
 - **User Authentication**: No user accounts or authentication system implemented yet
-- **Scan History**: Scan results are stored only in browser localStorage and lost when cache is cleared
-- **Data Export**: Reports can be downloaded as CSV/PDF but stored data cannot be queried or filtered from a persistent backend
+- **Advanced Querying**: Database supports basic CRUD but no complex filtering/search yet
+- **Data Export**: Reports can be downloaded as CSV/PDF with persistent backend data
 
 ### Missing Features (Roadmap)
 - Real PostgreSQL/MongoDB database integration

@@ -44,6 +44,24 @@ export default function ScanPage() {
         throw new Error(data.error || "Scan failed");
       }
 
+      // Save scan to database
+      const dbResponse = await fetch("/api/scans", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: target,
+          target: target,
+          riskScore: data.riskScore,
+          status: "Complete",
+          openPorts: data.openPorts,
+          vulnerabilities: data.details || [],
+        }),
+      });
+
+      if (!dbResponse.ok) {
+        console.warn("Failed to save scan to database");
+      }
+
       const newScan = {
         title: target,
         status: "Complete",
@@ -55,7 +73,7 @@ export default function ScanPage() {
       const updatedScans = [newScan, ...scans];
       setScans(updatedScans);
 
-      // Store in localStorage for dashboard to access
+      // Also store in localStorage as fallback
       if (typeof window !== "undefined") {
         localStorage.setItem("latestScans", JSON.stringify(updatedScans));
       }
