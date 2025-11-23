@@ -148,7 +148,7 @@ KIONI includes a complete, production-ready JWT-based authentication system with
 - ✅ Scan creation requires authentication (JWT token verified)
 - ✅ User data isolation at database level
 
-### Admin Access
+### Admin Access & Admin Panel
 
 **Administrative Account**:
 - ✅ Email: `admin@kioni.local`
@@ -156,14 +156,40 @@ KIONI includes a complete, production-ready JWT-based authentication system with
 - ✅ Password: `Kioni@Admin2025`
 - ✅ Role: Administrator (is_admin=true in database)
 
-Login URL: `http://localhost:5000/auth/login`
+**Login URL**: `http://localhost:5000/auth/login`
 
-**Admin Capabilities** (Future):
-- User management and account controls
-- System audit logs and security events
-- Network whitelelist management
-- API key rotation and management
-- Scan history and reporting
+**Admin Panel URL**: `http://localhost:5000/admin/dashboard` (accessible only after admin login)
+
+**Admin Capabilities** (✅ FULLY IMPLEMENTED):
+- ✅ User Management Dashboard (`/admin/users`)
+  - View all registered users
+  - Promote/demote users to admin role
+  - Delete user accounts and their associated scans
+  - User creation date and role visibility
+  
+- ✅ System Audit Logs Viewer (`/admin/audit-logs`)
+  - View all system security events
+  - Filter logs by type: Auth, Scan, Admin Actions, Errors
+  - Real-time log streaming (up to 500 entries)
+  - Timestamp and event categorization
+  
+- ✅ Admin Dashboard (`/admin/dashboard`)
+  - Quick statistics: Total Users, Total Scans, System Status
+  - Quick action shortcuts to user management and audit logs
+  
+- ✅ Admin Features:
+  - API endpoints protected with admin-only `@require_admin` decorator
+  - All admin actions logged to `scan_audit.log`
+  - Role-based access control at database and backend level
+  - Admin panel completely separated from user interface
+  - Cannot delete own admin account (safety mechanism)
+
+**Separate Admin Interface**:
+- ✅ Dedicated admin layout (`AdminLayout.jsx`) - sidebar navigation
+- ✅ Separate admin pages under `/admin/*`
+- ✅ Premium UI with Indigo/Cyan/Gold branding matching platform
+- ✅ Protected routes - non-admin users cannot access
+- ✅ Quick navigation between admin sections
 
 ### Database Schema (SQLite)
 
